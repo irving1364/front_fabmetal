@@ -8,8 +8,8 @@ import LineCatalog from "./LineCatalog"
 import { serverGetCategoryTree, serverGetProducts, SITE_URL } from "@/lib/medusa-server"
 
 export const revalidate = 300
-/** Only the three product lines resolve here; anything else is a 404. */
-export const dynamicParams = false
+/** Any line (parent category) resolves here, including ones created later in the admin; unknown handles 404 via notFound(). */
+export const dynamicParams = true
 
 type Params = Promise<{ linea: string }>
 
