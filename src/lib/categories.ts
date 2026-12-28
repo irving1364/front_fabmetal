@@ -38,6 +38,8 @@ const LINE_IMAGE: Record<LineCode, string> = {
   TEC: "/images/lineas/mobiliario-tecnico.webp",
 }
 
+const str = (v: unknown) => (typeof v === "string" ? v.trim() : "")
+
 function lineOf(code: string): LineCode {
   const prefix = code.split("-")[0].toUpperCase()
   return prefix === "VET" || prefix === "TEC" ? prefix : "MED"
@@ -60,8 +62,9 @@ export function toNode(c: MedusaCategory, parentHandle: string | null): Category
     line,
     description: c.description || "",
     items: typeof meta.items === "string" ? meta.items : "",
-    // The three lines always use the client's environment photos; subcategories may still carry their own image.
-    image: !parentHandle ? LINE_IMAGE[line] : typeof meta.image === "string" ? meta.image : LINE_IMAGE[line],
+    // metadata.photo is the photo uploaded from the admin ("Categorías" in Productos web) and always wins.
+    // Without it, lines use the client's environment photos and subcategories their seeded image.
+    image: str(meta.photo) || (!parentHandle ? LINE_IMAGE[line] : str(meta.image) || LINE_IMAGE[line]),
     parentHandle,
     children,
   }
