@@ -12,6 +12,14 @@ const BACKEND = (process.env.MEDUSA_BACKEND_URL || process.env.NEXT_PUBLIC_MEDUS
 const KEY = (process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_API_KEY || "").trim()
 const REVALIDATE = 300
 
+/**
+ * Company this storefront belongs to (code in the admin's "Empresas"). Categories, colours and projects are
+ * filtered by it; products, carts and orders already follow the publishable key's sales channel.
+ */
+export const SITE_COMPANY = (process.env.COMPANY_CODE || "karven").trim().toLowerCase()
+/** Companies of a category line (metadata.companies). Missing = KARVEN, the only web before companies were split. */
+const lineCompanies = (meta: Record<string, unknown> | null) => (Array.isArray(meta?.companies) && meta.companies.length ? meta.companies.map(String) : ["karven"])
+
 async function storeGet<T>(path: string, params: Record<string, string | number | undefined> = {}, revalidate = REVALIDATE): Promise<T | null> {
   const qs = Object.entries(params).filter(([, v]) => v !== undefined && v !== "").map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`).join("&")
   try {
@@ -83,9 +91,9 @@ export async function serverGetProductPreview(handle: string, token: string | un
   return data?.product ? mapMedusaProduct(data.product) : null
 }
 
-/** Active colours of the palette ("Colores y acabados" in the admin). Same refresh as the product page. */
+/** Active colours of this company's palette ("Colores y acabados" in the admin). Same refresh as the product page. */
 export async function serverGetFinishes(): Promise<Finish[]> {
-  const data = await storeGet<{ finishes: Finish[] }>("/finishes", {}, 60)
+  const data = await storeGet<{ finishes: Finish[] }>("/finishes", { company: SITE_COMPANY }, 60)
   return data?.finishes || []
 }
 
@@ -114,7 +122,7 @@ export async function serverGetCategoryTree(): Promise<CategoryNode[]> {
     fields: "id,name,handle,description,rank,parent_category_id,metadata,*category_children",
   })
   return (data?.product_categories || [])
-    .filter((c) => !c.parent_category_id)
+    .filter((c) => !c.parent_category_id && lineCompanies(c.metadata).includes(SITE_COMPANY))
     .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))
     .map((c) => toNode(c, null))
 }

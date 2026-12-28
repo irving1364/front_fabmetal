@@ -1,7 +1,7 @@
 import "server-only"
 import type { ProjectCardData } from "@/components/ProjectCard"
 import { mapMedusaProduct, PRODUCT_FIELDS, type MedusaProduct } from "@/lib/medusa"
-import { serverGetRegion } from "@/lib/medusa-server"
+import { SITE_COMPANY, serverGetRegion } from "@/lib/medusa-server"
 import type { Product } from "@/types"
 
 export type ProjectLine = "medico" | "veterinario" | "tecnico"
@@ -56,8 +56,8 @@ async function get<T>(path: string, revalidate: number): Promise<T | null> {
 
 /** Published projects, admin order first then newest. Cached one minute. */
 export async function serverGetProjects(line?: ProjectLine): Promise<Project[]> {
-  // This storefront belongs to KARVEN; FABMETAL projects live on its own site
-  const data = await get<{ projects: Project[] }>(`/projects?limit=100&company=karven${line ? `&line=${line}` : ""}`, 60)
+  // Only this storefront's company (FABMETAL projects live on its own site)
+  const data = await get<{ projects: Project[] }>(`/projects?limit=100&company=${SITE_COMPANY}${line ? `&line=${line}` : ""}`, 60)
   return data?.projects || []
 }
 
