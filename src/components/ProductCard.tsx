@@ -42,18 +42,18 @@ export default function ProductCard({ product, priority = false, size = "default
       intensity={0.14}
       spotlightSize={320}
       borderGlow={0.7}
-      className="group h-full rounded-[18px] border border-line bg-paper-2 shadow-card"
+      className="group h-full !p-0 rounded-xl border border-line bg-paper-2 shadow-card"
     >
       <Link href={`/mobiliario/${product.handle}`} className="flex h-full flex-col">
-        <div className={`plate plate-color rounded-t-[18px] ${size === "wide" ? "aspect-[16/10]" : "aspect-[4/3]"}`}>
+        <div className={`plate plate-color rounded-t-xl ${size === "wide" ? "aspect-[16/10]" : "aspect-[4/3]"}`}>
           {product.thumbnail ? (
             <Image src={product.thumbnail} alt={thumbAlt} fill priority={priority} sizes={size === "wide" ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"} className="object-contain p-3 bg-white" />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center font-display text-5xl text-text-3">{product.title.charAt(0)}</div>
           )}
-          <span className="absolute top-3 left-3 px-2 py-1 rounded-md glass mono text-[10px] text-ink">{product.sku || "—"}</span>
+          <span className="absolute top-3 left-3 px-2 py-1 rounded-md glass text-[12.5px] text-ink font-medium">{product.sku || "—"}</span>
           {product.badge && (
-            <span className="absolute top-3 right-3 px-2 py-1 rounded-md bg-teal text-paper text-[10px] font-semibold uppercase tracking-[0.12em]">{product.badge}</span>
+            <span className="absolute top-3 right-3 px-2 py-1 rounded-md bg-teal text-paper text-[12.5px] font-semibold">{product.badge}</span>
           )}
           {!unavailable && <button
             onClick={quickAdd}
@@ -69,14 +69,14 @@ export default function ProductCard({ product, priority = false, size = "default
         <div className="flex flex-1 flex-col p-5">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              {(product.categories[0] || product.collection) && <p className="mono text-[10px] uppercase tracking-[0.14em] text-teal">{product.categories[0]?.name || product.collection?.title}</p>}
+              {(product.categories[0] || product.collection) && <p className="text-[12.5px] text-teal font-medium">{product.categories[0]?.name || product.collection?.title}</p>}
               <h3 className={`mt-1.5 font-display leading-snug text-ink group-hover:text-teal-3 transition-colors ${size === "wide" ? "text-2xl" : "text-lg"}`}>{product.title}</h3>
             </div>
             <FiArrowUpRight className="w-4 h-4 mt-1 shrink-0 text-text-3 group-hover:text-ink transition-colors" />
           </div>
           {product.subtitle && <p className="mt-1.5 text-sm text-text-2 line-clamp-2">{product.subtitle}</p>}
           <div className="mt-auto pt-4 flex items-end justify-between gap-3 border-t border-line">
-            <div className="mono text-[11px] text-text-3 leading-snug min-w-0 [&>span]:truncate">
+            <div className="text-[12.5px] text-text-3 leading-snug min-w-0 [&>span]:truncate font-medium">
               {materialShort && <span className="block">{materialShort}</span>}
               {product.dimensions && <span className="block">{product.dimensions}</span>}
             </div>

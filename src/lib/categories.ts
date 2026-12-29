@@ -43,7 +43,7 @@ interface MedusaCategory {
 
 /** Photos of each line's care environment (client images, 1600×1200), used on the home cards and line previews. */
 /** Default photo of a line until one is uploaded in the admin (Categorías → Foto). */
-const DEFAULT_LINE_IMAGE = "/images/fabmetal/soldadura-tig.webp"
+export const DEFAULT_LINE_IMAGE = "/images/fabmetal/soldadura-tig.webp"
 const LINE_IMAGE: Record<LineCode, string> = { MED: DEFAULT_LINE_IMAGE, VET: DEFAULT_LINE_IMAGE, TEC: DEFAULT_LINE_IMAGE }
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "")

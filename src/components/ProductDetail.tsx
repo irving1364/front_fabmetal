@@ -79,7 +79,7 @@ export default function ProductDetail({ product, related, finishes = null }: Pro
     <div className="bg-paper pt-24 lg:pt-28">
       <div className="container-custom">
         <nav className="flex flex-wrap items-center gap-2 text-xs text-text-3 border-b border-line pb-4" aria-label="Ruta">
-          <Link href="/mobiliario" className="inline-flex items-center gap-1.5 hover:text-ink"><FiArrowLeft className="w-3.5 h-3.5" /> Mobiliario</Link>
+          <Link href="/mobiliario" className="inline-flex items-center gap-1.5 hover:text-ink"><FiArrowLeft className="w-3.5 h-3.5" /> Equipamiento</Link>
           {line && (<><span>/</span><Link href={`/${line.handle}`} className="hover:text-ink">{line.name}</Link></>)}
           {categoryName && (<><span>/</span><Link href={categoryHref} className="hover:text-ink">{categoryName}</Link></>)}
         </nav>
@@ -95,7 +95,7 @@ export default function ProductDetail({ product, related, finishes = null }: Pro
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center font-display text-7xl text-text-3">{product.title.charAt(0)}</div>
                 )}
-                {product.sku && <span className="absolute top-4 left-4 px-2.5 py-1 rounded-md glass mono text-[11px] text-ink">{product.sku}</span>}
+                {product.sku && <span className="absolute top-4 left-4 px-2.5 py-1 rounded-md glass text-[12.5px] text-ink font-medium">{product.sku}</span>}
               </div>
             </GlareHover>
           </Reveal>
@@ -134,7 +134,7 @@ export default function ProductDetail({ product, related, finishes = null }: Pro
 
             {product.variants.length > 1 && (
               <div className="mt-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-text-3">Medida</p>
+                <p className="text-[13px] font-semibold text-text-3">Medida</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {product.variants.map((v) => (
                     <button
@@ -157,7 +157,7 @@ export default function ProductDetail({ product, related, finishes = null }: Pro
                   return (
                     <div key={g.value} role="radiogroup" aria-label={g.label}>
                       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-text-3">{g.label}</p>
+                        <p className="text-[13px] font-semibold text-text-3">{g.label}</p>
                         <p className="text-sm text-ink" aria-live="polite">
                           {current ? (<>{current.name}{current.code && <span className="ml-1.5 text-text-3 tnum">{current.code}</span>}</>) : <span className="text-text-3">Elija un color</span>}
                         </p>
@@ -194,7 +194,7 @@ export default function ProductDetail({ product, related, finishes = null }: Pro
               <div className={`mt-6 flex items-start gap-3 ${product.variants.length > 1 || finishGroups.length ? "border-t border-line pt-5" : ""}`}>
                 <FiClock className="mt-1 w-5 h-5 shrink-0 text-text-2" aria-hidden="true" />
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-text-3">Plazo estimado de fabricación</p>
+                  <p className="text-[13px] font-semibold text-text-3">Plazo estimado de fabricación</p>
                   <p className="mt-1 text-lg text-ink">{leadTimeParts(product.leadTime)?.main}</p>
                   <p className="text-sm text-text-2">{leadTimeParts(product.leadTime)?.note}</p>
                 </div>
@@ -221,7 +221,7 @@ export default function ProductDetail({ product, related, finishes = null }: Pro
 
             {specs.length > 0 && (
               <div className="mt-10">
-                <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-text-3">Especificación</h2>
+                <h2 className="font-sans text-[13px] font-semibold text-text-3">Especificación</h2>
                 <table className="spec-table mt-3">
                   <tbody>
                     {specs.map(([k, v]) => (<tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>))}
@@ -234,14 +234,14 @@ export default function ProductDetail({ product, related, finishes = null }: Pro
 
             {product.uses && (
               <div className="mt-10">
-                <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-text-3">Uso recomendado</h2>
+                <h2 className="font-sans text-[13px] font-semibold text-text-3">Uso recomendado</h2>
                 <p className="mt-3 text-sm text-text-2 leading-relaxed">{product.uses}</p>
               </div>
             )}
 
             {product.features.length > 0 && (
               <div className="mt-10">
-                <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-text-3">Detalles</h2>
+                <h2 className="font-sans text-[13px] font-semibold text-text-3">Detalles</h2>
                 <ul className="mt-3 space-y-2">
                   {product.features.map((f) => (
                     <li key={f} className="flex items-start gap-2.5 text-sm text-text-2"><FiCheck className="mt-0.5 w-4 h-4 shrink-0 text-teal" /> {f}</li>

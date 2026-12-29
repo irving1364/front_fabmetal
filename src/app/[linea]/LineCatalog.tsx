@@ -48,7 +48,7 @@ export default function LineCatalog({ line, products }: LineCatalogProps) {
     <div className="container-custom mt-10 grid lg:grid-cols-12 gap-10">
       <aside className="lg:col-span-3">
         <div className="lg:sticky lg:top-24">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-text-3">Categorías</h2>
+          <h2 className="text-[13px] font-semibold text-text-3">Categorías</h2>
           <ul className="mt-3 border-t border-line">
             <li>
               <button onClick={() => go(null)} className={`w-full flex justify-between py-2.5 text-sm border-b border-line ${!category ? "text-ink font-medium" : "text-text-2 hover:text-ink"}`}>

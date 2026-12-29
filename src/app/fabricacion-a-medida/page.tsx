@@ -52,7 +52,7 @@ export default function FabricationPage() {
           <div className="lg:col-span-5 space-y-3 text-base leading-relaxed text-text-2">
             <p>Fabricamos equipos, mobiliario clínico y piezas especiales según los planos, medidas y requisitos de cada proyecto.</p>
             <p>Evaluamos el uso previsto, las dimensiones, los materiales y las condiciones de limpieza y mantenimiento antes de definir la solución.</p>
-            <p className="mono text-[11px] uppercase tracking-[0.14em] text-text-3 pt-1">Taller propio · Soldadura TIG · Panamá</p>
+            <p className="text-[12.5px] text-text-3 pt-1 font-medium">Taller propio · Soldadura TIG · Panamá</p>
           </div>
         </div>
 
@@ -92,12 +92,13 @@ export default function FabricationPage() {
       <section className="section bg-paper-2 text-ink">
         <div className="container-custom">
           <Reveal><p className="eyebrow text-teal-3">Nuestro proceso</p><h2 className="display-md mt-4 max-w-2xl text-balance">De la necesidad a una solución definida y respaldada.</h2></Reveal>
-          <ol className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line">
+          <ol className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
             {PROCESS.map((s, i) => (
-              <Reveal key={s.n} delay={i * 0.06} className="bg-paper-2">
-                <li className="p-7 h-full hover:bg-paper-3 transition-colors duration-500">
-                  <span className="font-display text-3xl text-teal-3 tnum">{s.n}</span>
-                  <h3 className="mt-5 font-display text-2xl">{s.title}</h3>
+              <Reveal key={s.n} delay={i * 0.06}>
+                <li className="relative h-full border-t-2 border-line pt-5">
+                  <span className="absolute -top-[2px] left-0 h-[2px] w-10 bg-teal" aria-hidden />
+                  <span className="text-sm font-semibold text-teal tnum">{Number(s.n)}</span>
+                  <h3 className="mt-1 font-display text-xl">{s.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-text-2">{s.text}</p>
                 </li>
               </Reveal>

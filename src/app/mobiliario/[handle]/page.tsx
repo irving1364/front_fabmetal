@@ -104,7 +104,7 @@ export default async function ProductPage({ params, searchParams }: { params: Pa
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Mobiliario", item: `${SITE_URL}/mobiliario` },
+          { "@type": "ListItem", position: 1, name: "Equipamiento", item: `${SITE_URL}/mobiliario` },
           ...(line ? [{ "@type": "ListItem", position: 2, name: line.name, item: `${SITE_URL}/${line.handle}` }] : []),
           { "@type": "ListItem", position: line ? 3 : 2, name: product.title, item: url },
         ],

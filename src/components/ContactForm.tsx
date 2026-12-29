@@ -129,11 +129,11 @@ export default function ContactForm() {
           <ul className="mt-2 space-y-1.5">
             {files.map((f) => (
               <li key={`${f.name}-${f.size}`} className="flex items-center justify-between gap-3 rounded-lg border border-line px-3 py-2 text-sm">
-                <span className="truncate text-ink">{f.name} <span className="text-text-3 mono text-xs">{fmtSize(f.size)}</span></span>
+                <span className="truncate text-ink">{f.name} <span className="text-text-3 text-[13px] font-medium">{fmtSize(f.size)}</span></span>
                 <button type="button" onClick={() => setFiles(files.filter((x) => x !== f))} className="p-1 text-text-3 hover:text-error" aria-label={`Quitar ${f.name}`}><FiX className="w-4 h-4" /></button>
               </li>
             ))}
-            <li className="text-[11px] text-text-3 mono text-right">{fmtSize(totalBytes)} de 4 MB</li>
+            <li className="text-[12.5px] text-text-3 text-right font-medium">{fmtSize(totalBytes)} de 4 MB</li>
           </ul>
         )}
       </div>

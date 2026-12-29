@@ -67,7 +67,7 @@ export default async function LinePage({ params }: { params: Params }) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Mobiliario", item: `${SITE_URL}/mobiliario` },
+          { "@type": "ListItem", position: 1, name: "Equipamiento", item: `${SITE_URL}/mobiliario` },
           { "@type": "ListItem", position: 2, name: line.name, item: url },
         ],
       },
@@ -79,7 +79,7 @@ export default async function LinePage({ params }: { params: Params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="container-custom">
         <nav className="flex items-center gap-2 text-xs text-text-3" aria-label="Ruta">
-          <Link href="/mobiliario" className="inline-flex items-center gap-1.5 hover:text-ink"><FiArrowLeft className="w-3.5 h-3.5" /> Mobiliario</Link>
+          <Link href="/mobiliario" className="inline-flex items-center gap-1.5 hover:text-ink"><FiArrowLeft className="w-3.5 h-3.5" /> Equipamiento</Link>
           <span>/</span><span className="text-ink">{line.name}</span>
         </nav>
         <div className="rule-strong mt-4 pt-5 grid lg:grid-cols-12 gap-6 items-end">

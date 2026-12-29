@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 }
 
 const LINES = [
-  { href: "/mobiliario-medico", title: "Mobiliario médico", text: "Camillas, sillas clínicas, mesas de instrumental, carros y auxiliares." },
-  { href: "/mobiliario-veterinario", title: "Mobiliario veterinario", text: "Mesas de exploración y tratamiento, jaulas de hospitalización y apoyo." },
-  { href: "/mobiliario-tecnico", title: "Mobiliario técnico", text: "Mesones, estaciones de trabajo, fregadores y almacenamiento." },
+  { href: "/mobiliario", title: "Equipamiento", text: "Equipos en acero inoxidable para clínicas, hospitales y laboratorios." },
+  { href: "/fabricacion-a-medida", title: "Fabricación a medida", text: "Mesones, lavamanos, carros y piezas especiales según sus medidas." },
+  { href: "/contacto", title: "Contacto", text: "Cuéntenos qué necesita y le preparamos una propuesta." },
 ]
 
 const LINKS = [
@@ -55,7 +55,7 @@ export default function NotFound() {
         </Reveal>
 
         <Reveal className="mt-14 rule pt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
-          <p className="mono text-[10px] uppercase tracking-[0.14em] text-text-3">También puede ir a</p>
+          <p className="text-[12.5px] text-text-3 font-medium">También puede ir a</p>
           {LINKS.map((l) => <Link key={l.href} href={l.href} className="text-sm text-text-2 hover:text-ink transition-colors">{l.label}</Link>)}
         </Reveal>
       </div>

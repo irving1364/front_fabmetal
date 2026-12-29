@@ -47,11 +47,11 @@ export default function AboutPage() {
         </div>
 
         <Reveal className="mt-12">
-          <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-line">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-2xl">
             <Image src="/images/fabricacion.webp" alt="Soldadura TIG de una mesa de acero inoxidable en el taller de FABMETAL, Ciudad de Panamá" fill sizes="(max-width: 1320px) 100vw, 1280px" className="object-cover" priority />
-            <div className="absolute bottom-0 left-0 bg-[#0E2240] px-5 py-4 text-white">
-              <p className="font-display text-3xl font-extrabold">+10 años</p>
-              <p className="text-xs uppercase tracking-[0.16em] text-white/70">en soldadura especializada</p>
+            <div className="absolute bottom-5 left-5 rounded-xl bg-[#0E2240]/90 px-5 py-4 text-white backdrop-blur-sm">
+              <p className="font-display text-3xl">+10 años</p>
+              <p className="text-[13px] text-white/70 font-medium">en soldadura especializada</p>
             </div>
           </div>
         </Reveal>
@@ -62,12 +62,11 @@ export default function AboutPage() {
           <div className="lg:col-span-4">
             <Reveal><p className="eyebrow text-teal">Qué hacemos</p><h2 className="display-md mt-4 text-ink">Equipos y piezas que se usan todos los días.</h2></Reveal>
           </div>
-          <div className="lg:col-span-8 grid sm:grid-cols-3 gap-px overflow-hidden rounded-lg border border-line bg-line">
+          <div className="lg:col-span-8 grid sm:grid-cols-3 gap-4">
             {WHAT.map((w, i) => (
-              <Reveal key={w.n} delay={i * 0.06} distance={16} className="bg-paper-2">
+              <Reveal key={w.n} delay={i * 0.06} distance={16} className="rounded-xl bg-paper-2 transition-transform duration-500 hover:-translate-y-0.5">
                 <Link href={w.href} className="group flex h-full flex-col p-6">
-                  <span className="font-mono text-[11px] tracking-[0.18em] text-teal">{w.n}</span>
-                  <h3 className="mt-4 font-display text-xl font-bold text-ink group-hover:text-teal transition-colors">{w.title}</h3>
+                  <h3 className="font-display text-xl text-ink group-hover:text-teal transition-colors">{w.title}</h3>
                   <p className="mt-2 text-sm text-text-2 leading-relaxed">{w.text}</p>
                   <span className="mt-auto pt-5 link-arrow !text-sm">{w.cta}</span>
                 </Link>

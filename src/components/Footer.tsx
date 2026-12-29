@@ -6,7 +6,7 @@ import { FiArrowUpRight } from "react-icons/fi"
 import { useCategories } from "@/context/CategoriesContext"
 import { BRAND, instagramUrl, whatsappUrl } from "@/lib/brand"
 
-const heading = "font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-white/50 mb-4"
+const heading = "text-sm font-semibold text-white mb-4"
 const item = "text-sm text-white/80 hover:text-white transition-colors"
 
 /**
@@ -20,13 +20,13 @@ export default function Footer() {
   return (
     <footer className="bg-[#0E2240] text-white">
       <div className="border-b border-white/10">
-        <div className="container-custom flex flex-col gap-5 py-10 md:flex-row md:items-center md:justify-between">
+        <div className="container-custom flex flex-col gap-5 py-12 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">¿Tiene un proyecto?</p>
-            <p className="mt-2 font-display text-2xl font-bold tracking-tight md:text-3xl">Envíenos sus planos o medidas y le cotizamos.</p>
+            <p className="text-sm font-medium text-[#AFC8F4]">¿Tiene un proyecto?</p>
+            <p className="mt-2 font-display text-2xl tracking-tight md:text-3xl">Envíenos sus planos o medidas y le cotizamos.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/contacto" className="btn bg-white text-[#0E2240] hover:bg-white/90">Solicitar cotización <FiArrowUpRight className="w-4 h-4" /></Link>
+            <Link href="/contacto" className="btn bg-white text-[#0E2240] hover:bg-white/90">Cotizar proyecto <FiArrowUpRight className="w-4 h-4" /></Link>
             <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="btn border border-white/25 text-white hover:bg-white/10">WhatsApp</a>
           </div>
         </div>
@@ -37,9 +37,9 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-5">
             <Link href="/" className="inline-flex items-center gap-3" aria-label={`${BRAND.name}, inicio`}>
               <span className="relative block w-12 h-12"><Image src={BRAND.logo.white} alt="" fill className="object-contain" sizes="48px" /></span>
-              <span className="font-display text-2xl font-extrabold tracking-[0.04em]">FABMETAL</span>
+              <span className="font-display text-2xl font-bold tracking-[0.02em]">FABMETAL</span>
             </Link>
-            <p className="mt-5 font-display text-base font-semibold">Precisión, durabilidad y control en cada proyecto.</p>
+            <p className="mt-5 font-display text-base">Precisión, durabilidad y control en cada proyecto.</p>
             <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/60">Equipamiento médico, de laboratorio y fabricación a medida en acero inoxidable. Soldadura TIG especializada en Panamá.</p>
           </div>
 

@@ -99,7 +99,7 @@ export default function CheckoutPage() {
 
       <div className="container-custom py-12 lg:py-16 grid lg:grid-cols-12 gap-10 lg:gap-16">
         <section className="lg:col-span-7">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-text-3">Artículos ({itemCount})</h2>
+          <h2 className="text-[13px] font-semibold text-text-3">Artículos ({itemCount})</h2>
           <ul className="mt-4 divide-y divide-line border-y border-line">
             {items.map((item) => (
               <li key={item.id} className="flex gap-5 py-5">
@@ -174,7 +174,7 @@ function PageBand({ title }: { title: string }) {
 function Field({ label, id, children }: { label: string; id: string; children: React.ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-xs font-medium uppercase tracking-[0.12em] text-text-2 mb-2">{label}</label>
+      <label htmlFor={id} className="block text-[13px] font-medium text-text-2 mb-2">{label}</label>
       {children}
     </div>
   )

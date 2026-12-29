@@ -70,7 +70,7 @@ export default function QuotePortal({ token, initial }: { token: string; initial
             <p className="mt-3 text-sm text-text-2">Cotización para <span className="text-ink font-medium">{quote.customer_name}</span>{quote.contact_name ? ` · Atención: ${quote.contact_name}` : ""}</p>
           </div>
           <div className="text-right">
-            <p className="mono text-[11px] uppercase tracking-[0.14em] text-text-3">Cotización N.º</p>
+            <p className="text-[12.5px] text-text-3 font-medium">Cotización N.º</p>
             <p className="font-display text-4xl" style={{ color: accent }}>{quote.number}{quote.version > 1 ? <span className="text-xl text-text-3"> · v{quote.version}</span> : null}</p>
             <span className={`mt-2 inline-flex rounded-full px-3 py-1 text-xs font-medium ${st.tone}`}>{st.label}</span>
           </div>
@@ -86,7 +86,7 @@ export default function QuotePortal({ token, initial }: { token: string; initial
 
         <div className={`mt-8 grid gap-4 sm:grid-cols-2 ${quote.lead_time ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
           {[["Fecha", dateLong(quote.issue_date)], ["Válida hasta", dateLong(quote.valid_until)], ...(quote.lead_time ? [[quote.lead_time_label, quote.lead_time]] : []), ["Total (ITBMS incl.)", money(quote.totals.total)]].map(([k, v]) => (
-            <div key={k} className="card p-5"><p className="mono text-[10px] uppercase tracking-[0.14em] text-text-3">{k}</p>{k === quote.lead_time_label && leadTimeParts(v) ? <><p className="mt-1.5 text-lg text-ink font-medium">{leadTimeParts(v)?.main}</p><p className="text-xs text-text-2">{leadTimeParts(v)?.note}</p></> : <p className="mt-1.5 text-lg text-ink font-medium">{v}</p>}</div>
+            <div key={k} className="card p-5"><p className="text-[12.5px] text-text-3 font-medium">{k}</p>{k === quote.lead_time_label && leadTimeParts(v) ? <><p className="mt-1.5 text-lg text-ink font-medium">{leadTimeParts(v)?.main}</p><p className="text-xs text-text-2">{leadTimeParts(v)?.note}</p></> : <p className="mt-1.5 text-lg text-ink font-medium">{v}</p>}</div>
           ))}
         </div>
 
@@ -98,7 +98,7 @@ export default function QuotePortal({ token, initial }: { token: string; initial
               <li key={i} className="p-5 sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
-                    <p className="text-ink font-medium">{l.ref ? <span className="mono text-xs text-text-3 mr-2">[{l.ref}]</span> : null}{l.title}</p>
+                    <p className="text-ink font-medium">{l.ref ? <span className="text-[13px] text-text-3 mr-2 font-medium">[{l.ref}]</span> : null}{l.title}</p>
                     <p className="mt-1 text-sm text-text-3">{l.quantity} {l.quantity === 1 ? l.unit.toLowerCase().replace(/(es|s)$/, "").replace(/^unidad$/, "unidad") : l.unit.toLowerCase()} × {money(l.unit_price)}{l.discount_pct ? ` · descuento ${l.discount_pct}%` : ""}{l.tax_rate ? ` · ITBMS ${l.tax_rate}%` : ""}</p>
                   </div>
                   <p className="text-ink font-medium tnum">{money(l.amount)}</p>

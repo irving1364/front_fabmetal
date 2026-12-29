@@ -16,7 +16,7 @@ export default function ProductDatasheet({ url, name, productTitle }: ProductDat
 
   return (
     <div className="mt-10">
-      <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-text-3">Ficha técnica</h2>
+      <h2 className="font-sans text-[13px] font-semibold text-text-3">Ficha técnica</h2>
       <div className="mt-3 card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
         <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-teal-soft text-teal shrink-0">
           <FiFileText className="w-5 h-5" />

@@ -127,7 +127,7 @@ export default function CatalogView({ initialProducts }: CatalogViewProps) {
           <div className="lg:sticky lg:top-24">
             {activeLine ? (
               <>
-                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-text-3">
+                <p className="flex items-center gap-2 text-[13px] font-semibold text-text-3">
                   <FamilyIcon name={activeLine.line} className="w-4 h-4 text-teal" /> Categorías
                 </p>
                 <ul className="mt-3 border-t border-line">
@@ -147,7 +147,7 @@ export default function CatalogView({ initialProducts }: CatalogViewProps) {
               </>
             ) : (
               <>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-text-3">Líneas</p>
+                <p className="text-[13px] font-semibold text-text-3">Líneas</p>
                 <ol className="mt-3 border-t border-line">
                   {loadingCategories && parents.length === 0 && <li className="py-2.5 text-sm text-text-3">Cargando…</li>}
                   {parents.map((p) => (

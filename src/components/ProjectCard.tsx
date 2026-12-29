@@ -26,10 +26,10 @@ export default function ProjectCard({ p, sizes = "(max-width: 768px) 100vw, 50vw
         ) : (
           <div className="absolute inset-0 bg-gradient-to-br from-paper-3 to-paper-2" />
         )}
-        <span className="absolute top-4 left-4 px-2.5 py-1 rounded-md glass mono text-[11px] text-ink">{p.lineLabel}</span>
+        <span className="absolute top-4 left-4 px-2.5 py-1 rounded-md glass text-[12.5px] text-ink font-medium">{p.lineLabel}</span>
       </div>
       <div className="p-6 flex-1 flex flex-col">
-        <p className="mono text-[10px] uppercase tracking-[0.14em] text-teal">{[p.specialty, p.year].filter(Boolean).join(" · ") || "Proyecto"}</p>
+        <p className="text-[12.5px] text-teal font-medium">{[p.specialty, p.year].filter(Boolean).join(" · ") || "Proyecto"}</p>
         <Heading className="mt-2 font-display text-2xl text-ink">{p.title}</Heading>
         {p.summary && <p className="mt-2 body-lg text-text-2">{p.summary}</p>}
         <span className="mt-auto pt-6 link-arrow !text-sm">Ver proyecto</span>

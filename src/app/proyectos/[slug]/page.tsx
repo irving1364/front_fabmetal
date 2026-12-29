@@ -49,7 +49,7 @@ const Block = ({ n, title, text }: { n: string; title: string; text: string | nu
   return (
     <Reveal as="section" className="rule pt-6 grid md:grid-cols-12 gap-4 md:gap-8" stagger={0.1}>
       <div className="md:col-span-4 flex items-baseline gap-3">
-        <span className="mono text-sm text-teal">{n}</span>
+        <span className="text-sm text-teal font-medium">{n}</span>
         <h2 className="font-display text-xl text-ink">{title}</h2>
       </div>
       <div className="md:col-span-8 space-y-4 body-lg text-text-2">
@@ -121,7 +121,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pa
           <Reveal as="section" className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 rule-strong pt-6" stagger={0.06}>
             {facts.map(([k, v]) => (
               <div key={k}>
-                <p className="mono text-[10px] uppercase tracking-[0.14em] text-text-3">{k}</p>
+                <p className="text-[12.5px] text-text-3 font-medium">{k}</p>
                 <p className="mt-1.5 text-ink font-medium">{k === "Línea" ? <Link href={`/${LINE_HANDLE[p.line]}`} className="hover:text-teal">{v}</Link> : v}</p>
               </div>
             ))}
