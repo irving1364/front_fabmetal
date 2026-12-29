@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: { absolute: "Fabricación a Medida en Acero Inoxidable en Panamá | FABMETAL" },
   description: "Fabricamos equipos, mobiliario clínico y piezas especiales a medida en acero inoxidable AISI 304 y 316, acero al carbono y materiales complementarios. Soldadura TIG en nuestro taller de Panamá.",
   alternates: { canonical: "/fabricacion-a-medida" },
-  openGraph: { title: "Fabricación a Medida en Acero Inoxidable en Panamá | FABMETAL", url: "/fabricacion-a-medida", type: "website" },
+  openGraph: { images: [{ url: "/images/og-image.png", width: 1200, height: 630, alt: "FABMETAL" }], title: "Fabricación a Medida en Acero Inoxidable en Panamá | FABMETAL", url: "/fabricacion-a-medida", type: "website" },
 }
 
 const MATERIALS = [

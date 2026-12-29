@@ -27,7 +27,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { linea } = await params
   const line = (await serverGetCategoryTree()).find((l) => l.handle === linea)
-  if (!line) return { title: "Línea no encontrada", robots: { index: false } }
+  if (!line) return { title: "Página no encontrada", robots: { index: false } }
   const title = SEO_TITLE[line.handle] || `${line.name} en Panamá`
   const description = `${line.name}: ${line.children.map((c) => c.name.toLowerCase()).join(", ")}. Fabricado en acero inoxidable en Panamá por FABMETAL.`.slice(0, 158)
   return {

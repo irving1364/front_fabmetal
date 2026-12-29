@@ -191,11 +191,11 @@ export default function CatalogView({ initialProducts }: CatalogViewProps) {
             </div>
           ) : visible.length === 0 ? (
             <div className="py-20 text-center">
-              <h2 className="font-display text-3xl text-ink">Sin referencias en esta vista</h2>
-              <p className="mt-3 text-text-2">Esta categoría se fabrica bajo pedido. Cuéntenos qué necesita y le cotizamos.</p>
+              <h2 className="font-display text-3xl text-ink">{allProducts.length === 0 ? "Estamos cargando el catálogo en línea" : "Sin referencias en esta vista"}</h2>
+              <p className="mt-3 text-text-2">{allProducts.length === 0 ? "Mientras tanto, cuéntenos qué equipo necesita y le enviamos la información y la cotización." : "Esta categoría se fabrica bajo pedido. Cuéntenos qué necesita y le cotizamos."}</p>
               <div className="mt-8 flex justify-center gap-3">
                 <Link href="/contacto" className="btn btn-ink">Solicitar cotización</Link>
-                <button onClick={() => { setSearch(""); go("") }} className="btn btn-outline">Ver todo</button>
+                {allProducts.length > 0 && <button onClick={() => { setSearch(""); go("") }} className="btn btn-outline">Ver todo</button>}
               </div>
             </div>
           ) : (

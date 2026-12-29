@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: { absolute: "Proyectos | Fabricación en acero inoxidable en Panamá | FABMETAL" },
   description: "Proyectos de equipamiento médico, de laboratorio y fabricación a medida en acero inoxidable realizados por FABMETAL en Panamá.",
   alternates: { canonical: "/proyectos" },
-  openGraph: { title: "Proyectos | FABMETAL", description: "Trabajos fabricados e instalados por FABMETAL en Panamá.", url: "/proyectos", type: "website" },
+  openGraph: { images: [{ url: "/images/og-image.png", width: 1200, height: 630, alt: "FABMETAL" }], title: "Proyectos | FABMETAL", description: "Trabajos fabricados e instalados por FABMETAL en Panamá.", url: "/proyectos", type: "website" },
 }
 
 /** Portfolio: published projects from the Medusa admin ("Proyectos"). */

@@ -9,8 +9,7 @@ export const metadata: Metadata = {
   title: { absolute: "Nosotros | Fabricante en Acero Inoxidable en Panamá | FABMETAL" },
   description: "FABMETAL es un taller panameño especializado en soldadura TIG y fabricación en acero inoxidable: equipamiento médico, de laboratorio y soluciones a medida.",
   alternates: { canonical: "/nosotros" },
-  openGraph: {
-    title: "Nosotros | Fabricante en Acero Inoxidable en Panamá | FABMETAL",
+  openGraph: { images: [{ url: "/images/og-image.png", width: 1200, height: 630, alt: "FABMETAL" }], title: "Nosotros | Fabricante en Acero Inoxidable en Panamá | FABMETAL",
     description: "Taller panameño especializado en soldadura TIG y fabricación en acero inoxidable, del boceto a la instalación.",
     url: "/nosotros",
     type: "website",
