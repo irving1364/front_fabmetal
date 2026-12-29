@@ -31,8 +31,24 @@ const CAPABILITIES = [
   { icon: FiTruck, title: "Instalación", text: "Acompañamos el proyecto hasta dejarlo instalado y funcionando." },
 ]
 
-/** Areas listed on the current fabmetal.com.pa; shown only until the lines exist in Medusa. */
-const AREAS = ["Arquitectura clínica", "Higiene", "Clínico fijo", "Clínico móvil", "Laboratorio", "Patología"]
+/** Lines and sub-categories of the current fabmetal.com.pa; shown only until the lines exist in Medusa. */
+const AREAS = [
+  { name: "Arquitectura clínica", items: "Elementos hospitalarios · Apoyo y circulación" },
+  { name: "Higiene", items: "Lavamanos quirúrgicos · Estaciones de lavado" },
+  { name: "Clínico fijo", items: "Mesas clínicas · Camillas clínicas · Mobiliario" },
+  { name: "Clínico móvil", items: "Carros de transporte, procedimiento, quirúrgicos y de hospitalización · Atriles y soportes" },
+  { name: "Laboratorio", items: "Mesas de trabajo · Almacenamiento · Sistemas especiales" },
+  { name: "Patología", items: "Mesas especiales · Superficies sanitarias" },
+]
+
+/** Installation photographs from the current fabmetal.com.pa. */
+const SPACES = [
+  { src: "/images/fabmetal/entorno-quirofano.webp", title: "Quirófanos", alt: "Quirófano revestido en acero inoxidable con gabinetes empotrados" },
+  { src: "/images/fabmetal/entorno-laboratorio-isla.webp", title: "Laboratorios", alt: "Isla de trabajo y gabinetes de acero inoxidable en un laboratorio" },
+  { src: "/images/fabmetal/entorno-consultorio.webp", title: "Consultorios", alt: "Consultorio con lavamanos, vitrina y gabinete en acero inoxidable" },
+  { src: "/images/fabmetal/entorno-laboratorio-gabinetes.webp", title: "Gabinetes y vitrinas", alt: "Pared de gabinetes con puertas de vidrio y mesón de acero inoxidable" },
+  { src: "/images/fabmetal/entorno-almacenamiento.webp", title: "Almacenamiento", alt: "Mueble continuo de gavetas, puertas y fregadero en acero inoxidable" },
+]
 
 const PROCESS = [
   { title: "Boceto", text: "Recibimos su idea, plano o medidas del espacio." },
@@ -77,7 +93,7 @@ export default function ShowcaseHome({ lines, products = [], instagram = [], pro
               Equipamiento médico y piezas a medida en acero inoxidable.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85 animate-rise" style={{ animationDelay: "160ms" }}>
-              Fabricamos para clínicas, hospitales y laboratorios, con soldadura TIG y más de 10 años de oficio. Del boceto a la instalación.
+              Acero inoxidable 304 y 316 para consultorios, clínicas, hospitales y laboratorios, con soldadura TIG y más de 10 años de oficio. Del boceto a la instalación.
             </p>
             <div className="mt-9 flex flex-col sm:flex-row gap-3 animate-rise" style={{ animationDelay: "240ms" }}>
               <Link href="/mobiliario" className="btn btn-teal px-7">Ver equipamiento <FiArrowRight className="w-4 h-4" /></Link>
@@ -109,6 +125,22 @@ export default function ShowcaseHome({ lines, products = [], instagram = [], pro
               ))}
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* Spaces: installation photographs */}
+      <section className="section pt-0">
+        <div className="container-custom">
+          <SectionHead kickerText="Entornos" title="Espacios que equipamos." subtitle="Mobiliario fijo, revestimientos y equipos que se integran a cada área clínica o de laboratorio." />
+          <Reveal className="mt-10 grid gap-4 md:grid-cols-6 md:grid-rows-2" stagger={0.08}>
+            {SPACES.map((sp, i) => (
+              <figure key={sp.src} className={`group relative overflow-hidden rounded-2xl bg-paper-3 ${i === 0 ? "aspect-[4/3] md:col-span-4 md:row-span-2 md:aspect-auto" : i < 3 ? "aspect-[4/3] md:col-span-2" : "aspect-[16/9] md:col-span-3 md:aspect-[16/8]"}`}>
+                <Image src={sp.src} alt={sp.alt} fill sizes={i === 0 ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 33vw"} className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" />
+                <figcaption className="absolute bottom-4 left-5 font-display text-lg text-white">{sp.title}</figcaption>
+              </figure>
+            ))}
+          </Reveal>
         </div>
       </section>
 
@@ -149,8 +181,9 @@ export default function ShowcaseHome({ lines, products = [], instagram = [], pro
               </div>
               <ul className="grid content-start sm:grid-cols-2 sm:gap-x-10 lg:col-span-7">
                 {AREAS.map((a) => (
-                  <li key={a} className="flex items-center justify-between border-b border-line py-5 font-display text-xl text-ink">
-                    {a}
+                  <li key={a.name} className="border-b border-line py-5">
+                    <span className="block font-display text-xl text-ink">{a.name}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-text-2">{a.items}</span>
                   </li>
                 ))}
               </ul>
