@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server"
+import { BRAND } from "@/lib/brand"
 
 const RESEND_KEY = (process.env.RESEND_API_KEY || "").trim()
-const RESEND_FROM = (process.env.RESEND_FROM_EMAIL || "Karven <onboarding@resend.dev>").trim()
-// One or several recipients, comma-separated (e.g. "contact@karvenmedical.com, karvenmedicalpa@gmail.com")
-const STORE_EMAILS = (process.env.STORE_NOTIFICATION_EMAIL || "karvenmedicalpa@gmail.com").split(",").map((s) => s.trim()).filter(Boolean)
+const RESEND_FROM = (process.env.RESEND_FROM_EMAIL || "FABMETAL <onboarding@resend.dev>").trim()
+// One or several recipients, comma-separated (e.g. "contact@fabmetal.com.pa, ventas@fabmetal.com.pa")
+const STORE_EMAILS = (process.env.STORE_NOTIFICATION_EMAIL || BRAND.email).split(",").map((s) => s.trim()).filter(Boolean)
 
 const MAX_FILES = 5
 const MAX_TOTAL_BYTES = 4 * 1024 * 1024
@@ -75,7 +76,7 @@ export async function POST(request: Request) {
   const html = `
     <meta charset="utf-8">
     <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#f4f6f8;color:#1f2329;border-radius:12px">
-      <h1 style="font-size:20px;margin:0 0 4px">Karven Medical — Nueva solicitud desde la web</h1>
+      <h1 style="font-size:20px;margin:0 0 4px">FABMETAL — Nueva solicitud desde la web</h1>
       <p style="color:#7a828c;font-size:13px;margin:0 0 20px">${new Date().toLocaleString("es-PA")}</p>
       <table style="width:100%;border-collapse:collapse;font-size:14px">
         ${row("Tipo de solicitud", requestType)}

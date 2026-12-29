@@ -29,12 +29,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const line = (await serverGetCategoryTree()).find((l) => l.handle === linea)
   if (!line) return { title: "Línea no encontrada", robots: { index: false } }
   const title = SEO_TITLE[line.handle] || `${line.name} en Panamá`
-  const description = `${line.name}: ${line.children.map((c) => c.name.toLowerCase()).join(", ")}. Diseñado y fabricado en Panamá por KARVEN Medical con respaldo de FABMETAL.`.slice(0, 158)
+  const description = `${line.name}: ${line.children.map((c) => c.name.toLowerCase()).join(", ")}. Fabricado en acero inoxidable en Panamá por FABMETAL.`.slice(0, 158)
   return {
     title,
     description,
     alternates: { canonical: `/${line.handle}` },
-    openGraph: { title: `${title} | KARVEN Medical`, description, type: "website", url: `/${line.handle}`, images: [await ogImage(line.image, line.name)] },
+    openGraph: { title: `${title} | FABMETAL`, description, type: "website", url: `/${line.handle}`, images: [await ogImage(line.image, line.name)] },
   }
 }
 
@@ -84,7 +84,7 @@ export default async function LinePage({ params }: { params: Params }) {
         </nav>
         <div className="rule-strong mt-4 pt-5 grid lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-8">
-            <p className="eyebrow text-teal">Línea de mobiliario</p>
+            <p className="eyebrow text-teal">Línea de equipamiento</p>
             <h1 className="display-lg mt-4 text-ink text-balance flex items-center gap-4">
               <span className="hidden sm:inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-teal-soft text-teal shrink-0"><FamilyIcon name={line.line} className="w-7 h-7" /></span>
               {line.name}
@@ -94,7 +94,7 @@ export default async function LinePage({ params }: { params: Params }) {
         </div>
 
         {/* Line switcher: real links */}
-        <nav className="mt-10 flex gap-1.5 overflow-x-auto -mx-5 px-5 lg:mx-0 lg:px-0 pb-1 [scrollbar-width:none]" aria-label="Líneas de mobiliario">
+        <nav className="mt-10 flex gap-1.5 overflow-x-auto -mx-5 px-5 lg:mx-0 lg:px-0 pb-1 [scrollbar-width:none]" aria-label="Líneas de equipamiento">
           <Link href="/mobiliario" className="shrink-0 px-3.5 py-2 rounded-full text-[13px] font-medium border border-line text-text-2 hover:border-ink hover:text-ink transition-colors">Todo</Link>
           {tree.map((l) => (
             <Link key={l.handle} href={`/${l.handle}`} aria-current={l.handle === line.handle ? "page" : undefined} className={`shrink-0 px-3.5 py-2 rounded-full text-[13px] font-medium border transition-colors ${l.handle === line.handle ? "bg-ink text-paper border-ink" : "border-line text-text-2 hover:border-ink hover:text-ink"}`}>

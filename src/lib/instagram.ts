@@ -107,7 +107,7 @@ async function fromGraph(token: string, limit: number): Promise<InstagramPost[]>
 }
 
 /**
- * Latest posts of @karvenmedical for the home. Returns [] when nothing is configured or the source fails,
+ * Latest posts of the brand's Instagram account for the home. Returns [] when nothing is configured or the source fails,
  * so the section simply does not render. Configure ONE of:
  *   INSTAGRAM_FEED_URL     - Behold JSON feed URL (https://feeds.behold.so/...)
  *   INSTAGRAM_ACCESS_TOKEN - long-lived token from "Instagram API with Instagram Login"

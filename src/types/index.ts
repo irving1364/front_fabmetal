@@ -17,7 +17,7 @@ export interface Product {
   variants: { id: string; title: string; sku: string | null; price: number; dimensions: string | null }[]
   /** Price is a starting price (several sizes) */
   priceFrom: boolean
-  /** Commercial state chosen in the admin (default "on_order": KARVEN fabrica al confirmar) */
+  /** Commercial state chosen in the admin (default "on_order": se fabrica al confirmar) */
   availability: ProductAvailability
   /** The admin decided to show the reference price; otherwise the web offers "Solicitar cotización" only */
   showPrice: boolean
@@ -26,7 +26,7 @@ export interface Product {
   /** "Uso recomendado" */
   uses: string | null
   collection: { title: string; handle: string } | null
-  /** Medusa product categories (child categories of the Karven tree, e.g. MED-01) */
+  /** Medusa product categories (child categories of the line tree, e.g. MED-01) */
   categories: { id: string; name: string; handle: string }[]
   /** Technical specs read from Medusa product metadata */
   material: string | null

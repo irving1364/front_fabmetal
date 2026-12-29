@@ -5,16 +5,16 @@ import { FiArrowRight } from "react-icons/fi"
 import Reveal from "@/components/ui/Reveal"
 
 export const metadata: Metadata = {
-  title: { absolute: "Mobiliario Médico y Veterinario a Medida en Panamá | KARVEN Medical" },
-  description: "Desarrollamos, adaptamos y fabricamos mobiliario médico, veterinario y técnico según los requisitos de cada proyecto. Acero inoxidable AISI 304 y 316, acero al carbono pintado y materiales complementarios. Fabricado en Panamá por FABMETAL.",
+  title: { absolute: "Fabricación a Medida en Acero Inoxidable en Panamá | FABMETAL" },
+  description: "Fabricamos equipos, mobiliario clínico y piezas especiales a medida en acero inoxidable AISI 304 y 316, acero al carbono y materiales complementarios. Soldadura TIG en nuestro taller de Panamá.",
   alternates: { canonical: "/fabricacion-a-medida" },
-  openGraph: { title: "Mobiliario Médico y Veterinario a Medida en Panamá | KARVEN Medical", url: "/fabricacion-a-medida", type: "website" },
+  openGraph: { title: "Fabricación a Medida en Acero Inoxidable en Panamá | FABMETAL", url: "/fabricacion-a-medida", type: "website" },
 }
 
 const MATERIALS = [
-  { name: "Acero inoxidable AISI 304", text: "Utilizado en distintas estructuras y superficies de mobiliario médico, veterinario y técnico. Su aplicación se define según las condiciones de exposición y los requisitos del producto." },
+  { name: "Acero inoxidable AISI 304", text: "Utilizado en estructuras y superficies de equipos médicos, de laboratorio y técnicos. Su aplicación se define según las condiciones de exposición y los requisitos del producto." },
   { name: "Acero inoxidable AISI 316", text: "Alternativa para aplicaciones que requieren evaluar una mayor resistencia a determinados ambientes corrosivos. Su selección depende de las condiciones específicas de trabajo y limpieza." },
-  { name: "Acero al carbono con acabado pintado", text: "Utilizado en estructuras de mobiliario clínico cuando sus propiedades mecánicas y el sistema de protección superficial son adecuados para el uso previsto." },
+  { name: "Acero al carbono con acabado pintado", text: "Utilizado en estructuras cuando sus propiedades mecánicas y el sistema de protección superficial son adecuados para el uso previsto." },
   { name: "Materiales complementarios", text: "Según el diseño, incorporamos superficies fenólicas, componentes poliméricos, tapicería y otros materiales seleccionados." },
 ]
 
@@ -23,16 +23,16 @@ const PROCESS = [
   { n: "02", title: "Definir", text: "Establecemos el uso previsto, dimensiones, materiales, requisitos funcionales y criterios de aceptación." },
   { n: "03", title: "Diseñar", text: "Adaptamos un modelo existente o desarrollamos una solución especial, considerando fabricación, uso, limpieza y mantenimiento." },
   { n: "04", title: "Planificar", text: "Definimos materiales, componentes, procesos, costos y plazos antes de confirmar la fabricación." },
-  { n: "05", title: "Fabricar", text: "Materializamos la solución mediante FABMETAL, conforme a la configuración y especificaciones aprobadas." },
+  { n: "05", title: "Fabricar", text: "Fabricamos en nuestro taller con soldadura TIG, conforme a la configuración y especificaciones aprobadas." },
   { n: "06", title: "Verificar", text: "Revisamos dimensiones, uniones, acabados y funcionamiento según las características del producto." },
   { n: "07", title: "Respaldar", text: "Establecemos las condiciones de garantía, atención posterior y mantenimiento correspondientes." },
-  { n: "08", title: "Mejorar", text: "Utilizamos las observaciones y la experiencia de fabricación para corregir y mejorar nuestros productos y procesos." },
+  { n: "08", title: "Mejorar", text: "Usamos la experiencia de cada proyecto para mejorar nuestros productos y procesos." },
 ]
 
 const CAPABILITIES = [
-  ["Desarrollo y adaptación", "Mobiliario según modelos propios, requisitos específicos o planos evaluados."],
+  ["Desarrollo y adaptación", "Equipos y piezas según modelos de catálogo, requisitos específicos o planos del cliente."],
   ["Materiales", "Acero inoxidable, acero al carbono pintado y materiales complementarios según aplicación."],
-  ["Fabricación metalmecánica", "Conformación de estructuras, soldadura, ensamble y acabados."],
+  ["Fabricación metalmecánica", "Conformación de estructuras, soldadura TIG especializada, ensamble y acabados."],
   ["Procesos complementarios", "Corte, plegado y otros servicios especializados mediante proveedores externos cuando corresponda."],
   ["Acabados", "Pulido y acabados para acero inoxidable, pintura y tapicería según especificación."],
   ["Dimensiones", "Definidas según el producto, los materiales disponibles y la viabilidad técnica."],
@@ -42,22 +42,22 @@ const CAPABILITIES = [
 
 export default function FabricationPage() {
   return (
-    <div className="bg-paper pt-28 lg:pt-32 pb-20">
+    <div className="bg-paper pt-28 lg:pt-36 pb-20">
       <div className="container-custom">
         <div className="rule-strong pt-5 grid lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-7">
             <p className="eyebrow text-teal">Fabricación a medida</p>
-            <h1 className="display-lg mt-4 text-ink text-balance">Mobiliario a medida. Pensado para su función.</h1>
+            <h1 className="display-lg mt-4 text-ink text-balance">Lo fabricamos a su medida, en acero inoxidable.</h1>
           </div>
           <div className="lg:col-span-5 space-y-3 text-base leading-relaxed text-text-2">
-            <p>Desarrollamos, adaptamos y fabricamos mobiliario médico, veterinario y técnico según los requisitos de cada proyecto.</p>
+            <p>Fabricamos equipos, mobiliario clínico y piezas especiales según los planos, medidas y requisitos de cada proyecto.</p>
             <p>Evaluamos el uso previsto, las dimensiones, los materiales y las condiciones de limpieza y mantenimiento antes de definir la solución.</p>
-            <p className="mono text-[11px] uppercase tracking-[0.14em] text-text-3 pt-1">Fabricado en Panamá por FABMETAL.</p>
+            <p className="mono text-[11px] uppercase tracking-[0.14em] text-text-3 pt-1">Taller propio · Soldadura TIG · Panamá</p>
           </div>
         </div>
 
         <Reveal className="mt-12">
-          <div className="plate aspect-[21/9] rounded-3xl border border-line">
+          <div className="plate aspect-[21/9] rounded-lg border border-line">
             <Image src="/images/fabricacion.webp" alt="Soldadura TIG de una mesa de acero inoxidable en el taller de FABMETAL, Ciudad de Panamá" fill sizes="(max-width: 1320px) 100vw, 1280px" className="object-cover" priority />
           </div>
         </Reveal>
@@ -70,7 +70,7 @@ export default function FabricationPage() {
             <Reveal>
               <p className="eyebrow text-teal">Materiales</p>
               <h2 className="display-md mt-4 text-ink text-balance">Materiales seleccionados según su aplicación.</h2>
-              <p className="mt-4 text-sm leading-relaxed text-text-2">La selección de materiales forma parte de cada especificación. Evaluamos la función del mobiliario, las condiciones de uso, la limpieza, la resistencia requerida y el mantenimiento.</p>
+              <p className="mt-4 text-sm leading-relaxed text-text-2">La selección de materiales forma parte de cada especificación. Evaluamos la función del equipo, las condiciones de uso, la limpieza, la resistencia requerida y el mantenimiento.</p>
             </Reveal>
           </div>
           <div className="lg:col-span-8">
@@ -135,7 +135,7 @@ export default function FabricationPage() {
           <div className="panel p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8">
               <p className="eyebrow text-teal">Fabricación a medida</p>
-              <h2 className="display-md mt-4 text-ink text-balance">¿Necesita un mobiliario con características especiales?</h2>
+              <h2 className="display-md mt-4 text-ink text-balance">¿Necesita una pieza o un equipo con características especiales?</h2>
               <p className="subtitle mt-3 max-w-2xl">Envíenos sus planos, fotografías o dimensiones para evaluar su fabricación.</p>
             </div>
             <div className="lg:col-span-4 flex lg:justify-end">

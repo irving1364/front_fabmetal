@@ -78,7 +78,7 @@ export default function CheckoutPage() {
             <FiShoppingBag className="w-7 h-7" />
           </span>
           <h1 className="display-md mt-8 text-ink">Su lista está vacía</h1>
-          <p className="mt-4 text-text-2">Agregue mobiliario desde el catálogo para solicitar una cotización.</p>
+          <p className="mt-4 text-text-2">Agregue equipos desde el catálogo para solicitar una cotización.</p>
           <Link href="/mobiliario" className="btn btn-ink mt-10">Ver catálogo</Link>
         </div>
       </div>
@@ -152,7 +152,7 @@ export default function CheckoutPage() {
             <button type="submit" disabled={status === "sending"} className="btn btn-teal w-full disabled:opacity-60">
               {status === "sending" ? "Enviando…" : <>Enviar solicitud <FiSend className="w-4 h-4" /></>}
             </button>
-            <p className="text-[11px] text-text-3 text-center">Al enviar, un asesor de Karven se comunicará con usted con la cotización formal.</p>
+            <p className="text-[11px] text-text-3 text-center">Al enviar, un asesor de FABMETAL se comunicará con usted con la cotización formal.</p>
           </form>
         </section>
       </div>

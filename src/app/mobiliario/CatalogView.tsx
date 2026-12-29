@@ -92,9 +92,9 @@ export default function CatalogView({ initialProducts }: CatalogViewProps) {
     setParams(new URLSearchParams(query.replace(/^\?/, "")))
   }
 
-  const heading = category ? category.name : activeLine ? activeLine.name : "Mobiliario"
+  const heading = category ? category.name : activeLine ? activeLine.name : "Equipamiento"
   const intro = category ? category.items || category.description : activeLine ? activeLine.description
-    : "Mobiliario médico, veterinario y técnico en acero inoxidable 304 y 316, fabricado en Ciudad de Panamá. Agregue piezas a su lista y envíela para recibir una cotización formal."
+    : "Equipamiento médico, de laboratorio y técnico en acero inoxidable, fabricado en nuestro taller de Ciudad de Panamá. Agregue equipos a su lista y envíela para recibir una cotización formal."
 
   return (
     <div className="bg-paper pt-28 lg:pt-32">
@@ -103,7 +103,7 @@ export default function CatalogView({ initialProducts }: CatalogViewProps) {
         <div className="rule-strong pt-5 grid lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-8">
             <p className="eyebrow text-teal">
-              {category ? activeLine?.name : activeLine ? "Línea de mobiliario" : "Catálogo"}
+              {category ? activeLine?.name : activeLine ? "Línea de equipamiento" : "Catálogo"}
             </p>
             <h1 className="display-lg mt-4 text-ink text-balance">{heading}</h1>
           </div>

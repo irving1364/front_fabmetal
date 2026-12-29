@@ -3,54 +3,56 @@ import Image from "next/image"
 import Link from "next/link"
 import { FiArrowRight } from "react-icons/fi"
 import Reveal from "@/components/ui/Reveal"
-import FamilyIcon from "@/components/ui/FamilyIcon"
-import { SECTORS, unsplash } from "@/lib/catalog"
+import { SECTORS } from "@/lib/catalog"
 
-// SEO values supplied by the client (2026-11-10). `absolute` bypasses the "%s | KARVEN Medical" template.
 export const metadata: Metadata = {
-  title: { absolute: "Nosotros | Fabricante de Mobiliario Médico en Panamá | KARVEN" },
-  description: "Conozca KARVEN Medical, fabricante panameño de mobiliario médico, veterinario y técnico. Desarrollo, fabricación y respaldo local por FABMETAL.",
+  title: { absolute: "Nosotros | Fabricante en Acero Inoxidable en Panamá | FABMETAL" },
+  description: "FABMETAL es un taller panameño especializado en soldadura TIG y fabricación en acero inoxidable: equipamiento médico, de laboratorio y soluciones a medida.",
   alternates: { canonical: "/nosotros" },
   openGraph: {
-    title: "Nosotros | Fabricante de Mobiliario Médico en Panamá | KARVEN",
-    description: "Conozca KARVEN Medical, fabricante panameño de mobiliario médico, veterinario y técnico. Desarrollo, fabricación y respaldo local por FABMETAL.",
+    title: "Nosotros | Fabricante en Acero Inoxidable en Panamá | FABMETAL",
+    description: "Taller panameño especializado en soldadura TIG y fabricación en acero inoxidable, del boceto a la instalación.",
     url: "/nosotros",
     type: "website",
   },
 }
 
-const LINES = [
-  { code: "MED" as const, title: "Mobiliario médico", text: "Camillas, sillas clínicas, mesas de instrumental, carros hospitalarios, lavamanos y mobiliario auxiliar para la atención humana.", cta: "Ver mobiliario médico", href: "/mobiliario-medico" },
-  { code: "VET" as const, title: "Mobiliario veterinario", text: "Mesas de exploración y tratamiento, jaulas de hospitalización y mobiliario auxiliar para clínicas y hospitales veterinarios.", cta: "Ver mobiliario veterinario", href: "/mobiliario-veterinario" },
-  { code: "TEC" as const, title: "Mobiliario técnico", text: "Muebles, estaciones de trabajo, fregadores y soluciones de almacenamiento para instalaciones sanitarias y aplicaciones técnicas especializadas.", cta: "Ver mobiliario técnico", href: "/mobiliario-tecnico" },
+const WHAT = [
+  { n: "01", title: "Equipamiento médico", text: "Mesas, camillas, carros, lavamanos quirúrgicos y mobiliario clínico en acero inoxidable.", cta: "Ver equipamiento", href: "/mobiliario" },
+  { n: "02", title: "Laboratorio y patología", text: "Mesas de trabajo, almacenamiento, superficies sanitarias y sistemas especiales.", cta: "Ver catálogo", href: "/mobiliario" },
+  { n: "03", title: "Fabricación a medida", text: "Piezas, estructuras y equipos especiales según sus planos, medidas y uso.", cta: "Conocer el proceso", href: "/fabricacion-a-medida" },
 ]
 
-const PRINCIPLES = [
-  { title: "Comprendemos antes de fabricar.", text: "Cada solución parte de una necesidad concreta. Definimos su uso, dimensiones, materiales y condiciones de trabajo antes de iniciar la fabricación." },
-  { title: "La seguridad, la higiene y la función no se negocian.", text: "Seleccionamos materiales y soluciones constructivas según el uso previsto, considerando estabilidad, resistencia, facilidad de limpieza y mantenimiento." },
-  { title: "Verificamos antes de entregar.", text: "Comprobamos las dimensiones, uniones, acabados y funcionamiento de cada producto, aplicando los controles correspondientes a su diseño y configuración." },
-  { title: "Decimos la verdad y respondemos.", text: "Comunicamos con claridad los alcances, materiales, tiempos y condiciones de garantía. Brindamos respaldo local a los productos que fabricamos." },
+/** Mission and vision paraphrased from the current fabmetal.com.pa; confirm final wording with the client. */
+const VALUES = [
+  { title: "Misión", text: "Ofrecer soluciones en acero inoxidable de calidad y confianza, cumpliendo y superando las expectativas de cada cliente." },
+  { title: "Visión", text: "Ser una marca reconocida a nivel nacional por la calidad de su fabricación y su servicio." },
+  { title: "Especialidad", text: "Soldadura TIG en acero inoxidable, con experiencia en todo tipo de aceros y metales." },
+  { title: "Servicio", text: "Atención personalizada y flexible, del primer boceto hasta la instalación final." },
 ]
 
-/** PROVISIONAL copy: replace with Karven's own history, team and workshop photos when available. */
 export default function AboutPage() {
   return (
-    <div className="bg-paper pt-28 lg:pt-32">
+    <div className="bg-paper pt-28 lg:pt-36">
       <div className="container-custom">
         <div className="rule-strong pt-5 grid lg:grid-cols-12 gap-6 items-end">
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-7">
             <p className="eyebrow text-teal">Nosotros</p>
-            <h1 className="display-lg mt-4 text-ink text-balance">Desarrollamos y fabricamos mobiliario para quienes cuidan.</h1>
+            <h1 className="display-lg mt-4 text-ink text-balance">Un taller panameño especializado en acero inoxidable.</h1>
           </div>
-          <div className="lg:col-span-4 text-base leading-relaxed text-text-2 space-y-4">
-            <p>KARVEN Medical es una marca panameña especializada en el desarrollo, fabricación, adaptación y respaldo de mobiliario médico, veterinario y técnico para entornos sanitarios.</p>
-            <p>Comprendemos las necesidades de uso, definimos las especificaciones y respaldamos nuestros productos. La fabricación se realiza en nuestro taller en Ciudad de Panamá, a través de FABMETAL.</p>
+          <div className="lg:col-span-5 text-base leading-relaxed text-text-2 space-y-4">
+            <p>FABMETAL es una fábrica en crecimiento en Ciudad de Panamá, especializada en soldadura TIG. Nuestro equipo cuenta con más de 10 años de experiencia en soldadura especializada, principalmente en acero inoxidable.</p>
+            <p>Trabajamos todo tipo de acero y metal, y acompañamos cada proyecto desde el boceto hasta la instalación final, con un servicio personalizado y flexible.</p>
           </div>
         </div>
 
         <Reveal className="mt-12">
-          <div className="plate plate-color aspect-[16/9] rounded-[18px] border border-line">
-            <Image src="/images/nosotros.webp" alt="Soldador de KARVEN Medical trabajando acero inoxidable en el taller de FABMETAL, Ciudad de Panamá" fill sizes="(max-width: 1320px) 100vw, 1280px" className="object-cover" priority />
+          <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-line">
+            <Image src="/images/fabricacion.webp" alt="Soldadura TIG de una mesa de acero inoxidable en el taller de FABMETAL, Ciudad de Panamá" fill sizes="(max-width: 1320px) 100vw, 1280px" className="object-cover" priority />
+            <div className="absolute bottom-0 left-0 bg-[#0E2240] px-5 py-4 text-white">
+              <p className="font-display text-3xl font-extrabold">+10 años</p>
+              <p className="text-xs uppercase tracking-[0.16em] text-white/70">en soldadura especializada</p>
+            </div>
           </div>
         </Reveal>
       </div>
@@ -58,16 +60,16 @@ export default function AboutPage() {
       <section className="section">
         <div className="container-custom grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
-            <Reveal><p className="eyebrow text-teal">Qué hacemos</p><h2 className="display-md mt-4 text-ink">Tres líneas de mobiliario. Un mismo compromiso.</h2></Reveal>
+            <Reveal><p className="eyebrow text-teal">Qué hacemos</p><h2 className="display-md mt-4 text-ink">Equipos y piezas que se usan todos los días.</h2></Reveal>
           </div>
-          <div className="lg:col-span-8 grid sm:grid-cols-3 gap-5">
-            {LINES.map((l, i) => (
-              <Reveal key={l.code} delay={i * 0.06} distance={16}>
-                <Link href={l.href} className="card shadow-card p-6 h-full flex flex-col hover:border-teal/40 transition-colors">
-                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-teal-soft text-teal"><FamilyIcon name={l.code} className="w-5 h-5" /></span>
-                  <h3 className="mt-5 font-display text-xl text-ink">{l.title}</h3>
-                  <p className="mt-2 text-sm text-text-2 leading-relaxed">{l.text}</p>
-                  <span className="mt-auto pt-5 link-arrow !text-sm">{l.cta}</span>
+          <div className="lg:col-span-8 grid sm:grid-cols-3 gap-px overflow-hidden rounded-lg border border-line bg-line">
+            {WHAT.map((w, i) => (
+              <Reveal key={w.n} delay={i * 0.06} distance={16} className="bg-paper-2">
+                <Link href={w.href} className="group flex h-full flex-col p-6">
+                  <span className="font-mono text-[11px] tracking-[0.18em] text-teal">{w.n}</span>
+                  <h3 className="mt-4 font-display text-xl font-bold text-ink group-hover:text-teal transition-colors">{w.title}</h3>
+                  <p className="mt-2 text-sm text-text-2 leading-relaxed">{w.text}</p>
+                  <span className="mt-auto pt-5 link-arrow !text-sm">{w.cta}</span>
                 </Link>
               </Reveal>
             ))}
@@ -78,19 +80,17 @@ export default function AboutPage() {
       <section className="section bg-paper-2">
         <div className="container-custom grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
-            <Reveal><p className="eyebrow text-teal">Cómo trabajamos</p><h2 className="display-md mt-4 text-ink">Cuatro compromisos que guían nuestro trabajo.</h2></Reveal>
+            <Reveal><p className="eyebrow text-teal">Quiénes somos</p><h2 className="display-md mt-4 text-ink">Calidad, confianza y oficio.</h2></Reveal>
           </div>
-          <div className="lg:col-span-8">
-            <ol className="border-t border-line-2">
-              {PRINCIPLES.map((p, i) => (
-                <Reveal key={p.title} delay={i * 0.05} distance={14}>
-                  <li className="grid sm:grid-cols-[4rem_1fr] gap-2 sm:gap-6 py-6 border-b border-line">
-                    <span className="mono text-sm text-teal">{String(i + 1).padStart(2, "0")}</span>
-                    <div><h3 className="font-display text-xl text-ink">{p.title}</h3><p className="mt-2 body-lg text-text-2">{p.text}</p></div>
-                  </li>
-                </Reveal>
-              ))}
-            </ol>
+          <div className="lg:col-span-8 grid sm:grid-cols-2 gap-x-10">
+            {VALUES.map((v, i) => (
+              <Reveal key={v.title} delay={i * 0.05} distance={14}>
+                <div className="border-t-2 border-teal py-6">
+                  <h3 className="font-display text-xl font-bold text-ink">{v.title}</h3>
+                  <p className="mt-2 body-lg text-text-2">{v.text}</p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -99,9 +99,9 @@ export default function AboutPage() {
         <div className="container-custom">
           <Reveal>
             <div className="section-head">
-              <p className="eyebrow text-teal justify-center">Fabricación y respaldo local</p>
-              <h2 className="display-md mt-4 text-ink">Fabricamos en Panamá. Respondemos por nuestro trabajo.</h2>
-              <p className="subtitle">KARVEN Medical desarrolla y respalda mobiliario médico, veterinario y técnico. Nuestros productos se fabrican en Panamá mediante FABMETAL, con atención local y soluciones adaptadas a los requisitos de cada proyecto.</p>
+              <p className="eyebrow text-teal justify-center">Sectores</p>
+              <h2 className="display-md mt-4 text-ink">Fabricamos en Panamá para quienes exigen precisión.</h2>
+              <p className="subtitle">Clínicas, hospitales, laboratorios y proyectos técnicos confían en nuestro taller para equipos durables, higiénicos y bien terminados.</p>
             </div>
           </Reveal>
           <div className="mt-10 flex flex-wrap justify-center gap-2">
@@ -109,7 +109,7 @@ export default function AboutPage() {
           </div>
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
             <Link href="/contacto" className="btn btn-teal">Hablar con nosotros <FiArrowRight className="w-4 h-4" /></Link>
-            <Link href="/proyectos" className="link-arrow">Ver proyectos</Link>
+            <Link href="/fabricacion-a-medida" className="link-arrow">Fabricación a medida</Link>
           </div>
         </div>
       </section>

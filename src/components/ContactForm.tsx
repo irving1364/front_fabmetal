@@ -4,7 +4,7 @@ import { useRef, useState, type FormEvent } from "react"
 import { FiSend, FiCheck, FiPaperclip, FiX } from "react-icons/fi"
 
 export const REQUEST_TYPES = [
-  "Cotización de mobiliario",
+  "Cotización de equipos",
   "Fabricación a medida",
   "Consulta técnica o comercial",
   "Garantía o respaldo",
@@ -12,9 +12,9 @@ export const REQUEST_TYPES = [
 ]
 
 export const PRODUCT_LINES = [
-  "Mobiliario médico",
-  "Mobiliario veterinario",
-  "Mobiliario técnico",
+  "Equipamiento médico",
+  "Laboratorio y patología",
+  "Fabricación a medida",
   "No estoy seguro / No aplica",
 ]
 
@@ -108,7 +108,7 @@ export default function ContactForm() {
             {REQUEST_TYPES.map((o) => <option key={o} value={o}>{o}</option>)}
           </select>
         </Field>
-        <Field label="Línea de mobiliario" id="line">
+        <Field label="Tipo de equipo" id="line">
           <select id="line" value={form.line} onChange={(e) => update("line", e.target.value)} className="input">
             <option value="">Seleccione una opción</option>
             {PRODUCT_LINES.map((o) => <option key={o} value={o}>{o}</option>)}
@@ -116,7 +116,7 @@ export default function ContactForm() {
         </Field>
       </div>
       <Field label="Describa su requerimiento *" id="message">
-        <textarea id="message" required rows={5} value={form.message} onChange={(e) => update("message", e.target.value)} className="input resize-none" placeholder="Indique qué mobiliario necesita, cantidad, medidas o características relevantes." />
+        <textarea id="message" required rows={5} value={form.message} onChange={(e) => update("message", e.target.value)} className="input resize-none" placeholder="Indique qué equipo o pieza necesita, cantidad, medidas o características relevantes." />
       </Field>
 
       <div>

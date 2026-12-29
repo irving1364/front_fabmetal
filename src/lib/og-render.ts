@@ -2,7 +2,7 @@ import "server-only"
 import sharp from "sharp"
 
 /** Hosts whose images may be turned into link previews (never an arbitrary URL). */
-const ALLOWED = [/\.up\.railway\.app$/, /^(www\.)?karvenmedical\.com$/, /\.vercel\.app$/, ...(process.env.NODE_ENV === "production" ? [] : [/^localhost$/])]
+const ALLOWED = [/\.up\.railway\.app$/, /^(www\.)?fabmetal\.com\.pa$/, /\.vercel\.app$/, ...(process.env.NODE_ENV === "production" ? [] : [/^localhost$/])]
 
 /** "/og/<base64url of the source>.jpg": a plain path ending in .jpg, which every link-preview crawler accepts. */
 export const ogKey = (src: string) => `${Buffer.from(src).toString("base64url")}.jpg`

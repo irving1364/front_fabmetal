@@ -41,7 +41,7 @@ export default function InstagramFeed({ posts, handle, url }: InstagramFeedProps
               >
                 {p.blankCover ? (
                   <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-paper-3 via-paper-2 to-paper text-ink" aria-hidden="true">
-                    <span className="flex items-center justify-center w-12 h-12 rounded-full bg-teal text-paper shadow-[0_12px_32px_-14px_rgba(47,177,194,0.9)] transition-transform duration-500 group-hover:scale-105">
+                    <span className="flex items-center justify-center w-12 h-12 rounded-full bg-teal text-paper shadow-[0_12px_32px_-14px_rgba(36,80,143,0.9)] transition-transform duration-500 group-hover:scale-105">
                       <FiPlay className="w-5 h-5 translate-x-px" />
                     </span>
                     <span className="eyebrow text-text-3">Reel</span>

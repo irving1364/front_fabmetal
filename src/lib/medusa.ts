@@ -239,7 +239,7 @@ export async function getCollections(): Promise<Collection[]> {
 
 // ─── Cart ───────────────────────────────────────────────────────────
 
-const CART_STORAGE_KEY = "karven_cart_id"
+const CART_STORAGE_KEY = "fabmetal_cart_id"
 
 export function getStoredCartId(): string | null {
   if (typeof window === "undefined") return null

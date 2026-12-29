@@ -73,7 +73,7 @@ export default function ProductDetail({ product, related, finishes = null }: Pro
 
   const categoryName = category?.name || product.categories[0]?.name || product.collection?.title
   const categoryHref = category ? `/${line?.handle || "mobiliario"}?categoria=${category.handle}` : "/mobiliario"
-  const altText = images[activeImage]?.alt || `${product.title} KARVEN${product.material ? ` en ${product.material.toLowerCase()}` : ""}`
+  const altText = images[activeImage]?.alt || `${product.title} FABMETAL${product.material ? ` en ${product.material.toLowerCase()}` : ""}`
 
   return (
     <div className="bg-paper pt-24 lg:pt-28">

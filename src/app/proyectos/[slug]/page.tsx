@@ -23,8 +23,8 @@ export async function generateMetadata({ params, searchParams }: { params: Param
   const data = await load(params, searchParams)
   if (!data) return { title: "Proyecto no encontrado" }
   const { project: p, preview } = data
-  const title = p.seo_title?.trim() || `${p.title} | Proyectos | KARVEN Medical`
-  const description = p.seo_description?.trim() || p.summary?.trim() || `${p.title}: proyecto de ${LINE_LABEL[p.line].toLowerCase()} desarrollado y fabricado en Panamá por KARVEN Medical.`
+  const title = p.seo_title?.trim() || `${p.title} | Proyectos | FABMETAL`
+  const description = p.seo_description?.trim() || p.summary?.trim() || `${p.title}: proyecto de ${LINE_LABEL[p.line].toLowerCase()} fabricado en Panamá por FABMETAL.`
   const coverUrl = p.cover_url || p.gallery.find((g) => g.type === "image")?.url
   const cover = coverUrl ? await ogImage(coverUrl, p.cover_alt || p.title) : null
   return {
@@ -83,7 +83,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pa
     url: `${SITE_URL}/proyectos/${p.slug}`,
     image: p.cover_url || undefined,
     datePublished: p.published_at || undefined,
-    creator: { "@type": "Organization", name: "KARVEN Medical", url: SITE_URL },
+    creator: { "@type": "Organization", name: "FABMETAL", url: SITE_URL },
   }
 
   return (
@@ -138,7 +138,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pa
           <section className="mt-20">
             <Reveal className="rule-strong pt-6 grid lg:grid-cols-12 gap-6 items-end" stagger={0.1}>
               <div className="lg:col-span-8">
-                <p className="eyebrow text-teal">Mobiliario utilizado</p>
+                <p className="eyebrow text-teal">Equipos utilizados</p>
                 <h2 className="display-md mt-4 text-ink">Piezas de catálogo en este proyecto</h2>
               </div>
               <div className="lg:col-span-4 lg:text-right"><Link href="/mobiliario" className="link-arrow">Ver todo el catálogo</Link></div>

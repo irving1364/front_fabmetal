@@ -4,8 +4,10 @@ import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
 import { FaWhatsapp } from "react-icons/fa"
 
-const PHONE = "50766622199"
-const MESSAGE = "Hola, KARVEN Medical. Quisiera información sobre su mobiliario."
+import { BRAND } from "@/lib/brand"
+
+const PHONE = BRAND.whatsapp
+const MESSAGE = BRAND.whatsappMessage
 
 /**
  * Floating WhatsApp pill: glass surface matching the header, icon + short label that collapses to

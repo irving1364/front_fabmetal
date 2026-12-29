@@ -4,8 +4,8 @@ import { useSyncExternalStore } from "react"
 
 export type Theme = "dark" | "light"
 
-const STORAGE_KEY = "karven-theme"
-const EVENT = "karven-theme-change"
+const STORAGE_KEY = "fabmetal-theme"
+const EVENT = "fabmetal-theme-change"
 
 /** Site default; the <html> element in layout.tsx carries it so SSR and first paint agree. */
 export const DEFAULT_THEME: Theme = "light"

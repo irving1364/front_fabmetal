@@ -8,10 +8,10 @@ import ProjectsGrid from "./ProjectsGrid"
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: { absolute: "Proyectos | Mobiliario médico, veterinario y técnico fabricado en Panamá | KARVEN" },
-  description: "Conozca proyectos de mobiliario médico, veterinario y técnico desarrollados y fabricados en Panamá por KARVEN Medical: fotografías, procesos y soluciones.",
+  title: { absolute: "Proyectos | Fabricación en acero inoxidable en Panamá | FABMETAL" },
+  description: "Proyectos de equipamiento médico, de laboratorio y fabricación a medida en acero inoxidable realizados por FABMETAL en Panamá.",
   alternates: { canonical: "/proyectos" },
-  openGraph: { title: "Proyectos | KARVEN Medical", description: "Nuestro trabajo, documentado. Proyectos de mobiliario médico, veterinario y técnico fabricados en Panamá.", url: "/proyectos", type: "website" },
+  openGraph: { title: "Proyectos | FABMETAL", description: "Trabajos fabricados e instalados por FABMETAL en Panamá.", url: "/proyectos", type: "website" },
 }
 
 /** Portfolio: published projects from the Medusa admin ("Proyectos"). */
@@ -25,11 +25,11 @@ export default async function ProjectsPage() {
         <div className="rule-strong pt-5 grid lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-7">
             <p className="eyebrow text-teal">Proyectos</p>
-            <h1 className="display-lg mt-4 text-ink text-balance">Nuestro trabajo, documentado.</h1>
+            <h1 className="display-lg mt-4 text-ink text-balance">Proyectos realizados.</h1>
           </div>
           <div className="lg:col-span-5 space-y-3 text-base leading-relaxed text-text-2">
-            <p>Conozca proyectos de mobiliario médico, veterinario y técnico desarrollados y fabricados en Panamá.</p>
-            <p>Fotografías, procesos y soluciones para distintas necesidades de atención, trabajo e infraestructura sanitaria.</p>
+            <p>Equipos y piezas en acero inoxidable fabricados e instalados por nuestro equipo en Panamá.</p>
+            <p>Fotografías, procesos y soluciones para clínicas, laboratorios y proyectos técnicos.</p>
           </div>
         </div>
 
@@ -40,9 +40,9 @@ export default async function ProjectsPage() {
             <div className="card p-8 sm:p-10 text-center">
               <p className="eyebrow text-teal justify-center">Muy pronto</p>
               <h2 className="display-md mt-4 text-ink text-balance">Estamos documentando los primeros proyectos.</h2>
-              <p className="subtitle mt-3 mx-auto max-w-xl">Mientras tanto, puede ver el mobiliario que fabricamos o escribirnos para conocer trabajos realizados en su especialidad.</p>
+              <p className="subtitle mt-3 mx-auto max-w-xl">Mientras tanto, puede ver los equipos que fabricamos o escribirnos para conocer trabajos realizados en su especialidad.</p>
               <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Link href="/mobiliario" className="btn btn-teal">Ver mobiliario <FiArrowRight className="w-4 h-4" /></Link>
+                <Link href="/mobiliario" className="btn btn-teal">Ver equipamiento <FiArrowRight className="w-4 h-4" /></Link>
                 <Link href="/contacto" className="link-arrow">Escribirnos</Link>
               </div>
             </div>

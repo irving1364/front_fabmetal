@@ -4,11 +4,12 @@ import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
-import { FiMenu, FiX, FiShoppingBag, FiArrowUpRight, FiSun, FiMoon, FiChevronDown } from "react-icons/fi"
+import { FiMenu, FiX, FiShoppingBag, FiArrowUpRight, FiSun, FiMoon, FiChevronDown, FiPhone, FiMail, FiInstagram } from "react-icons/fi"
 import { useCart } from "@/context/CartContext"
 import { useCategories } from "@/context/CategoriesContext"
 import FamilyIcon from "@/components/ui/FamilyIcon"
 import { useTheme, setTheme } from "@/lib/theme"
+import { BRAND, instagramUrl, whatsappUrl } from "@/lib/brand"
 
 const CATALOG = "/mobiliario"
 
@@ -19,7 +20,11 @@ const NAV_LINKS = [
   { href: "/contacto", label: "Contacto" },
 ]
 
-/** Floating glass bar with a "Mobiliario" dropdown listing the product lines from Medusa. */
+/**
+ * FABMETAL header: a navy utility strip (contact data, hidden on scroll) above a full-width solid bar
+ * with the round logo, an "Equipamiento" dropdown listing the product lines from Medusa, and the CTA.
+ * Deliberately different from KARVEN's floating glass pill.
+ */
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -29,7 +34,6 @@ export default function Header() {
   const { parents } = useCategories()
   const pathname = usePathname()
   const theme = useTheme()
-  const logo = theme === "light" ? "oscuro" : "blanco"
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 12)
@@ -57,48 +61,57 @@ export default function Header() {
 
   const catalogActive = pathname.startsWith(CATALOG)
   const itemClass = (active: boolean) =>
-    `px-3.5 py-2 rounded-lg text-[13px] font-medium transition-colors ${active ? "text-ink bg-tint/[0.06]" : "text-text-2 hover:text-ink hover:bg-tint/[0.04]"}`
+    `relative px-3 py-2 text-[13px] font-semibold uppercase tracking-[0.06em] transition-colors after:absolute after:left-3 after:right-3 after:-bottom-[13px] after:h-[3px] after:bg-teal after:transition-transform after:origin-left ${active ? "text-ink after:scale-x-100" : "text-text-2 hover:text-ink after:scale-x-0 hover:after:scale-x-100"}`
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 pointer-events-none">
-      <div className={`container-custom transition-[padding] duration-500 ${isScrolled ? "pt-3" : "pt-4"}`}>
-        <div
-          className={`pointer-events-auto relative flex items-center justify-between h-14 px-2 sm:px-3 rounded-2xl transition-[background-color,border-color,box-shadow] duration-500 border ${
-            isScrolled || isMenuOpen || isDropOpen ? "glass" : "bg-transparent border-transparent"
-          }`}
-        >
-          <Link href="/" onClick={close} className="relative z-10 flex items-center gap-3 pl-2" aria-label="Karven, inicio">
-            <span className="relative block w-7 h-7">
-              <Image src={`/images/logo-isotipo-${theme === "light" ? "color" : "blanco"}.png`} alt="" fill className="object-contain" sizes="28px" priority />
+    <header className="fixed inset-x-0 top-0 z-50">
+      {/* Utility strip */}
+      <div className={`hidden md:block overflow-hidden bg-[#16325A] text-white/85 transition-[height] duration-300 ${isScrolled ? "h-0" : "h-8"}`}>
+        <div className="container-custom flex h-8 items-center justify-between text-[11.5px] tracking-wide">
+          <p className="font-mono uppercase tracking-[0.16em] text-white/70">{BRAND.tagline} · Soldadura TIG · Panamá</p>
+          <div className="flex items-center gap-5">
+            <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-white tnum"><FiPhone className="w-3 h-3" />{BRAND.phoneDisplay}</a>
+            <a href={`mailto:${BRAND.email}`} className="inline-flex items-center gap-1.5 hover:text-white"><FiMail className="w-3 h-3" />{BRAND.email}</a>
+            <a href={instagramUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-white" aria-label="Instagram"><FiInstagram className="w-3 h-3" />@{BRAND.instagram}</a>
+          </div>
+        </div>
+      </div>
+      <div className={`border-b transition-[background-color,box-shadow,border-color] duration-300 ${isScrolled || isMenuOpen || isDropOpen ? "bg-paper-2/95 backdrop-blur-md border-line shadow-[0_10px_30px_-20px_rgba(10,20,40,0.35)]" : "bg-paper-2 border-line"}`}>
+      <div className="container-custom">
+        <div className="relative flex items-center justify-between h-[60px]">
+          <Link href="/" onClick={close} className="relative z-10 flex items-center gap-2.5" aria-label={`${BRAND.name}, inicio`}>
+            <span className="relative block w-9 h-9">
+              <Image src={theme === "light" ? BRAND.logo.color : BRAND.logo.white} alt="" fill className="object-contain" sizes="36px" priority />
             </span>
-            <span className="relative hidden sm:block h-4 w-[82px]">
-              <Image src={`/images/logo-logotipo-${logo}.png`} alt="Karven" fill className="object-contain object-left" sizes="82px" priority />
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-[19px] font-extrabold tracking-[0.04em] text-ink">FABMETAL</span>
+              <span className="hidden sm:block mt-1 font-mono text-[9.5px] uppercase tracking-[0.2em] text-text-3">Acero inoxidable</span>
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1 absolute left-1/2 -translate-x-1/2" aria-label="Principal">
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Principal">
             {/* Mobiliario: link to the catalogue + dropdown with the product lines */}
             <div className="relative" onMouseEnter={openDrop} onMouseLeave={scheduleClose}>
               <div className={`flex items-center ${itemClass(catalogActive || isDropOpen)} !px-0`}>
-                <Link href={CATALOG} onClick={close} className="pl-3.5 py-0.5">Mobiliario</Link>
+                <Link href={CATALOG} onClick={close} className="pl-3 py-0.5">Equipamiento</Link>
                 <button
                   onClick={() => setIsDropOpen((v) => !v)}
                   onFocus={openDrop}
                   aria-haspopup="menu"
                   aria-expanded={isDropOpen}
-                  aria-label="Ver líneas de mobiliario"
+                  aria-label="Ver líneas de equipamiento"
                   className="px-2 py-1 -mr-1"
                 >
                   <FiChevronDown className={`w-3.5 h-3.5 transition-transform ${isDropOpen ? "rotate-180" : ""}`} />
                 </button>
               </div>
               <div
-                className={`absolute left-1/2 -translate-x-1/2 top-full pt-3 w-64 transition-all duration-200 ${isDropOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-1 pointer-events-none"}`}
+                className={`absolute left-0 top-full pt-[13px] w-72 transition-all duration-200 ${isDropOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-1 pointer-events-none"}`}
                 role="menu"
                 onFocus={openDrop}
                 onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) scheduleClose() }}
               >
-                <div className="glass rounded-2xl p-2">
+                <div className="bg-paper-2 border border-line border-t-[3px] border-t-teal rounded-b-lg p-2 shadow-[0_24px_50px_-24px_rgba(10,20,40,0.45)]">
                   <ul className="grid gap-1">
                     {parents.map((p) => (
                       <li key={p.handle} role="none">
@@ -106,17 +119,17 @@ export default function Header() {
                           role="menuitem"
                           href={`/${p.handle}`}
                           onClick={close}
-                          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-tint/[0.05] transition-colors"
+                          className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-ink hover:bg-tint/[0.05] transition-colors"
                         >
-                          <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-teal-soft text-teal shrink-0"><FamilyIcon name={p.line} className="w-[18px] h-[18px]" /></span>
+                          <span className="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-teal-soft text-teal shrink-0"><FamilyIcon name={p.line} className="w-[18px] h-[18px]" /></span>
                           <span>{p.name}</span>
                         </Link>
                       </li>
                     ))}
                     {parents.length === 0 && <li className="px-3 py-2.5 text-sm text-text-3">Cargando líneas…</li>}
                   </ul>
-                  <Link href={CATALOG} onClick={close} role="menuitem" className="mt-1 flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium text-teal border-t border-line hover:bg-tint/[0.05]">
-                    Ver todo <FiArrowUpRight className="w-4 h-4" />
+                  <Link href={CATALOG} onClick={close} role="menuitem" className="mt-1 flex items-center justify-between rounded-md px-3 py-2.5 text-sm font-semibold text-teal border-t border-line hover:bg-tint/[0.05]">
+                    Ver todo el equipamiento <FiArrowUpRight className="w-4 h-4" />
                   </Link>
                 </div>
               </div>
@@ -144,8 +157,8 @@ export default function Header() {
                 </span>
               )}
             </button>
-            <Link href="/contacto" className="hidden lg:inline-flex btn btn-teal text-[13px] py-2 px-4 rounded-lg">
-              Cotizar <FiArrowUpRight className="w-3.5 h-3.5" />
+            <Link href="/contacto" className="hidden lg:inline-flex btn btn-teal text-[13px] py-2.5 px-4 ml-2 uppercase tracking-[0.06em]">
+              Solicitar cotización <FiArrowUpRight className="w-3.5 h-3.5" />
             </Link>
             <button
               onClick={() => setIsMenuOpen((v) => !v)}
@@ -158,6 +171,7 @@ export default function Header() {
           </div>
         </div>
       </div>
+      </div>
 
       {/* Mobile menu */}
       <div
@@ -168,7 +182,7 @@ export default function Header() {
       >
         <div className="container-custom pt-24 pb-10">
           <Link href={CATALOG} onClick={close} className="flex items-center justify-between font-display text-4xl text-ink py-4 border-b border-line animate-rise" style={{ animationDelay: "60ms" }}>
-            Mobiliario <FiArrowUpRight className="w-5 h-5 text-text-3" />
+            Equipamiento <FiArrowUpRight className="w-5 h-5 text-text-3" />
           </Link>
           <ul className="py-3 border-b border-line space-y-1 animate-rise" style={{ animationDelay: "100ms" }}>
             {parents.map((p) => (

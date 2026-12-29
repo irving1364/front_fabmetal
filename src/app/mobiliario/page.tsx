@@ -6,9 +6,9 @@ import { serverGetProducts } from "@/lib/medusa-server"
 export const revalidate = 300
 
 export const metadata: Metadata = {
-  title: "Mobiliario",
+  title: "Equipamiento",
   description:
-    "Catálogo de mobiliario médico, veterinario y técnico en acero inoxidable: camillas, mesas, carros, lavamanos, jaulas, mesones y gabinetes. Diseñado y fabricado en Panamá por KARVEN Medical.",
+    "Catálogo de equipamiento médico y de laboratorio en acero inoxidable: mesas, camillas, carros, lavamanos quirúrgicos, mesones y almacenamiento. Fabricado en Panamá por FABMETAL.",
   alternates: { canonical: "/mobiliario" },
 }
 

@@ -33,7 +33,7 @@ export default function QuotePortal({ token, initial }: { token: string; initial
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [done, setDone] = useState<Action | null>(null)
-  const accent = initial.company.color && /^#[0-9a-f]{6}$/i.test(initial.company.color) ? initial.company.color : "#0E6B78"
+  const accent = initial.company.color && /^#[0-9a-f]{6}$/i.test(initial.company.color) ? initial.company.color : "#1E3F72"
 
   // Count a view only from a real browser (link previews do not run this)
   useEffect(() => { fetch(`${BACKEND}/store/quotes/${encodeURIComponent(token)}`, { headers: { "x-publishable-api-key": PUBLISHABLE_KEY }, cache: "no-store" }).catch(() => {}) }, [token])

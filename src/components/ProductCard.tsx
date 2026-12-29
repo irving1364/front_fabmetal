@@ -38,7 +38,7 @@ export default function ProductCard({ product, priority = false, size = "default
   return (
     <SpotlightCard
       theme={theme}
-      spotlightColor="rgba(47, 177, 194, 0.22)"
+      spotlightColor="rgba(36, 80, 143, 0.22)"
       intensity={0.14}
       spotlightSize={320}
       borderGlow={0.7}

@@ -2,30 +2,31 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import ContactForm from "@/components/ContactForm"
 import Reveal from "@/components/ui/Reveal"
+import { BRAND, whatsappUrl } from "@/lib/brand"
 
 export const metadata: Metadata = {
   title: "Contacto",
-  description: "Solicite una cotización de mobiliario clínico o agende una visita técnica con Karven en Ciudad de Panamá.",
+  description: "Solicite una cotización de equipamiento en acero inoxidable o fabricación a medida con FABMETAL en Ciudad de Panamá.",
 }
 
 const INFO: [string, string, string?][] = [
-  ["Correo", "contact@karvenmedical.com", "mailto:contact@karvenmedical.com"],
-  ["WhatsApp", "+507 6662-2199", "https://wa.me/50766622199"],
-  ["Taller y atención comercial", "Calle Hato Azul, casa N.º 43, La Cabima, Alcalde Díaz, Ciudad de Panamá, Panamá."],
-  ["Horario de atención", "Lunes a viernes · 8:00 a.m. – 5:00 p.m."],
+  ["Correo", BRAND.email, `mailto:${BRAND.email}`],
+  ["WhatsApp", BRAND.phoneDisplay, whatsappUrl()],
+  ["Taller", `${BRAND.address.street}, ${BRAND.address.city}, Panamá.`],
+  ["Horario de atención", BRAND.hours],
 ]
 
 export default function ContactPage() {
   return (
-    <div className="bg-paper pt-28 lg:pt-32 pb-20">
+    <div className="bg-paper pt-28 lg:pt-36 pb-20">
       <div className="container-custom">
         <div className="rule-strong pt-5 grid lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-8">
             <p className="eyebrow text-teal">Contacto</p>
-            <h1 className="display-lg mt-4 text-ink text-balance">Cuéntenos qué mobiliario necesita.</h1>
+            <h1 className="display-lg mt-4 text-ink text-balance">Cuéntenos qué necesita fabricar.</h1>
           </div>
           <div className="lg:col-span-4 text-base leading-relaxed text-text-2 space-y-3">
-            <p>Desde un producto de catálogo hasta una fabricación a medida, compártanos su requerimiento.</p>
+            <p>Desde un equipo de catálogo hasta una pieza a medida en acero inoxidable, compártanos su requerimiento.</p>
             <p>Puede incluir cantidades, dimensiones, planos o fotografías. Revisaremos la información para definir los requisitos y preparar una propuesta.</p>
           </div>
         </div>

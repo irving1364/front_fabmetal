@@ -42,7 +42,7 @@ export default function CartDrawer() {
               <FiShoppingBag className="w-6 h-6 text-text-3" />
             </div>
             <h3 className="font-display text-xl text-ink mb-2">Aún no hay artículos</h3>
-            <p className="text-sm text-text-2 mb-8 max-w-xs">Agregue mobiliario desde el catálogo y envíenos la lista para recibir una cotización formal.</p>
+            <p className="text-sm text-text-2 mb-8 max-w-xs">Agregue equipos desde el catálogo y envíenos la lista para recibir una cotización formal.</p>
             <Link href="/mobiliario" onClick={closeCart} className="btn btn-ink">
               Ver catálogo <FiArrowRight className="w-4 h-4" />
             </Link>

@@ -29,10 +29,10 @@ export async function generateMetadata({ params, searchParams }: { params: Param
   if (!product) return { title: "Referencia no encontrada", robots: { index: false } }
   if (preview) return { title: { absolute: `Vista previa · ${product.title}` }, robots: { index: false, follow: false } }
   const title = product.title
-  const seoTitle = product.seoTitle?.trim() || `${title} | KARVEN Medical`
-  const description = (product.seoDescription?.trim() || product.description || product.subtitle || `${product.title}, mobiliario en acero inoxidable fabricado en Panamá por KARVEN Medical.`).slice(0, 160)
+  const seoTitle = product.seoTitle?.trim() || `${title} | FABMETAL`
+  const description = (product.seoDescription?.trim() || product.description || product.subtitle || `${product.title}, equipo en acero inoxidable fabricado en Panamá por FABMETAL.`).slice(0, 160)
   const imageUrl = product.thumbnail || product.images[0]?.url
-  const image = imageUrl ? await ogImage(imageUrl, `${product.title} KARVEN en acero inoxidable`) : null
+  const image = imageUrl ? await ogImage(imageUrl, `${product.title} FABMETAL en acero inoxidable`) : null
   return {
     title: { absolute: seoTitle },
     description,
@@ -78,7 +78,7 @@ export default async function ProductPage({ params, searchParams }: { params: Pa
         description: product.description || product.subtitle || product.title,
         image: images,
         sku: product.sku || product.id,
-        brand: { "@type": "Brand", name: "KARVEN Medical" },
+        brand: { "@type": "Brand", name: "FABMETAL" },
         manufacturer: { "@type": "Organization", name: "FABMETAL" },
         ...(product.material ? { material: product.material } : {}),
         ...(category ? { category: category.name } : {}),

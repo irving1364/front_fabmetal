@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Inter, Inter_Tight, Geist_Mono } from "next/font/google"
+import { IBM_Plex_Sans, Archivo, IBM_Plex_Mono } from "next/font/google"
 import Header from "@/components/Header"
 import Footer from "@/components/Footer"
 import CartDrawer from "@/components/CartDrawer"
@@ -9,21 +9,23 @@ import { CategoriesProvider } from "@/context/CategoriesContext"
 import WhatsAppButton from "@/components/WhatsAppButton"
 import { THEME_BOOT_SCRIPT, DEFAULT_THEME } from "@/lib/theme"
 import { SITE_URL } from "@/lib/medusa-server"
+import { BRAND, instagramUrl } from "@/lib/brand"
 import "./globals.css"
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" })
-const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap", weight: ["500", "600", "700"] })
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap", weight: ["400", "500"] })
+// FABMETAL type: IBM Plex Sans (body), Archivo (industrial display headings), IBM Plex Mono (codes, specs)
+const sans = IBM_Plex_Sans({ subsets: ["latin"], variable: "--font-sans-brand", display: "swap", weight: ["400", "500", "600", "700"] })
+const display = Archivo({ subsets: ["latin"], variable: "--font-display-brand", display: "swap", weight: ["600", "700", "800"] })
+const mono = IBM_Plex_Mono({ subsets: ["latin"], variable: "--font-mono-brand", display: "swap", weight: ["400", "500"] })
 
 
 export const metadata: Metadata = {
   title: {
-    default: "Mobiliario Médico y Veterinario en Panamá | KARVEN Medical",
-    template: "%s | KARVEN Medical",
+    default: "Equipamiento Médico y Fabricación en Acero Inoxidable en Panamá | FABMETAL",
+    template: "%s | FABMETAL",
   },
-  applicationName: "Karven Medical",
+  applicationName: BRAND.name,
   description:
-    "KARVEN Medical desarrolla y fabrica mobiliario médico, veterinario y técnico en Panamá. Productos propios, soluciones a medida y respaldo local por FABMETAL.",
+    BRAND.description,
   alternates: { canonical: "./" },
   icons: {
     icon: [
@@ -33,13 +35,13 @@ export const metadata: Metadata = {
     apple: [{ url: "/images/favicon-180.png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "Mobiliario Médico y Veterinario en Panamá | KARVEN Medical",
-    description: "Desarrollo y fabricación de mobiliario médico, veterinario y técnico en Panamá. Productos propios y respaldo local.",
+    title: "Equipamiento Médico y Fabricación en Acero Inoxidable en Panamá | FABMETAL",
+    description: "Equipamiento médico, de laboratorio y fabricación a medida en acero inoxidable. Soldadura TIG especializada en Panamá.",
     type: "website",
     locale: "es_PA",
-    siteName: "KARVEN Medical",
+    siteName: BRAND.name,
     url: "/",
-    images: [{ url: "/images/og-image.png", width: 1200, height: 630, alt: "KARVEN Medical" }],
+    images: [{ url: "/images/og-image.png", width: 1200, height: 630, alt: BRAND.name }],
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
@@ -53,8 +55,8 @@ const ORG_JSON_LD = {
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
-      name: "KARVEN Medical",
-      alternateName: "KARVEN",
+      name: BRAND.name,
+      alternateName: "FabMetal",
       url: `${SITE_URL}/`,
       inLanguage: "es-PA",
       publisher: { "@id": `${SITE_URL}/#organization` },
@@ -62,33 +64,35 @@ const ORG_JSON_LD = {
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
-      name: "KARVEN Medical",
+      name: BRAND.name,
+      legalName: BRAND.legalName,
       url: `${SITE_URL}/`,
-      logo: { "@type": "ImageObject", url: `${SITE_URL}/images/logo-compacta-color.png` },
+      logo: { "@type": "ImageObject", url: `${SITE_URL}${BRAND.logo.color}` },
+      sameAs: [instagramUrl],
       image: `${SITE_URL}/images/og-image.png`,
-      description: "Desarrollo, fabricación, adaptación y respaldo de mobiliario médico, veterinario y técnico para entornos sanitarios en Panamá.",
-      email: "contact@karvenmedical.com",
-      telephone: "+50766622199",
+      description: BRAND.description,
+      email: BRAND.email,
+      telephone: BRAND.phoneE164,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Calle Hato Azul, casa N.º 43, La Cabima, Alcalde Díaz",
+        streetAddress: BRAND.address.street,
         addressLocality: "Ciudad de Panamá",
         addressCountry: "PA",
       },
-      slogan: "Existimos para sostener a quienes cuidan.",
+      slogan: "Precisión, durabilidad y control en cada proyecto.",
     },
     {
       "@type": "LocalBusiness",
       "@id": `${SITE_URL}/#localbusiness`,
-      name: "KARVEN Medical",
+      name: BRAND.name,
       parentOrganization: { "@id": `${SITE_URL}/#organization` },
       url: `${SITE_URL}/contacto`,
       image: `${SITE_URL}/images/og-image.png`,
-      telephone: "+50766622199",
-      email: "contact@karvenmedical.com",
+      telephone: BRAND.phoneE164,
+      email: BRAND.email,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Calle Hato Azul, casa N.º 43, La Cabima, Alcalde Díaz",
+        streetAddress: BRAND.address.street,
         addressLocality: "Ciudad de Panamá",
         addressCountry: "PA",
       },
@@ -102,7 +106,7 @@ const ORG_JSON_LD = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-PA" data-theme={DEFAULT_THEME} data-scroll-behavior="smooth" suppressHydrationWarning className={`${inter.variable} ${interTight.variable} ${geistMono.variable} h-full`}>
+    <html lang="es-PA" data-theme={DEFAULT_THEME} data-scroll-behavior="smooth" suppressHydrationWarning className={`${sans.variable} ${display.variable} ${mono.variable} h-full`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
       </head>

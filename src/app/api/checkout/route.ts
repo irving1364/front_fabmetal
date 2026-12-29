@@ -1,15 +1,16 @@
 import { NextRequest, NextResponse } from "next/server"
+import { BRAND } from "@/lib/brand"
 
 const BACKEND_URL = (process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || "http://localhost:9000").trim()
 const PUBLISHABLE_KEY = (process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_API_KEY || "").trim()
 const RESEND_KEY = (process.env.RESEND_API_KEY || "").trim()
-const RESEND_FROM = (process.env.RESEND_FROM_EMAIL || "Karven <onboarding@resend.dev>").trim()
-// One or several recipients, comma-separated (e.g. "contact@karvenmedical.com, karvenmedicalpa@gmail.com")
-const STORE_EMAILS = (process.env.STORE_NOTIFICATION_EMAIL || "karvenmedicalpa@gmail.com").split(",").map((s) => s.trim()).filter(Boolean)
+const RESEND_FROM = (process.env.RESEND_FROM_EMAIL || "FABMETAL <onboarding@resend.dev>").trim()
+// One or several recipients, comma-separated (e.g. "contact@fabmetal.com.pa, ventas@fabmetal.com.pa")
+const STORE_EMAILS = (process.env.STORE_NOTIFICATION_EMAIL || BRAND.email).split(",").map((s) => s.trim()).filter(Boolean)
 const STORE_EMAIL = STORE_EMAILS[0]
-const STORE_NAME = "KARVEN Medical"
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://karvenmedical.com").replace(/\/$/, "")
-const STORE_PHONE = "+507 6662-2199"
+const STORE_NAME = BRAND.name
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || BRAND.siteUrl).replace(/\/$/, "")
+const STORE_PHONE = BRAND.phoneDisplay
 const COUNTRY_CODE = "pa"
 const PAYMENT_PROVIDER = "pp_system_default"
 
